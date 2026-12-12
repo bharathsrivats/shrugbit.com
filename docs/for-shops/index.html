@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>For shops and apps: asking for zero-knowledge proofs instead of data | Shrugbit documents</title>
+<meta name="description" content="Asking for a proof instead of the data. Preview.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/for-shops/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="For shops and apps: asking for zero-knowledge proofs instead of data | Shrugbit documents">
+<meta property="og:description" content="Asking for a proof instead of the data. Preview.">
+<meta property="og:url" content="https://shrugbit.com/docs/for-shops/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Developers and shops</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/FOR-SHOPS.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-you-get">What you get</a><a href="#how-a-zero-knowledge-proof-works-here">How a zero-knowledge proof works here</a><a href="#questions-you-can-ask">Questions you can ask</a><a href="#rules-for-requesters">Rules for requesters</a><a href="#a-proof-tied-to-one-order">A proof tied to one order</a><a href="#what-a-person-can-do-to-you">What a person can do to you</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#what-you-get">What you get</a><a href="#how-a-zero-knowledge-proof-works-here">How a zero-knowledge proof works here</a><a href="#questions-you-can-ask">Questions you can ask</a><a href="#rules-for-requesters">Rules for requesters</a><a href="#a-proof-tied-to-one-order">A proof tied to one order</a><a href="#what-a-person-can-do-to-you">What a person can do to you</a></nav></details>
+<article class="doc">
+<h1 id="for-shops-and-apps-asking-for-zero-knowledge-proofs-instead-of-data">For shops and apps: asking for zero-knowledge proofs instead of data</h1>
+<p><strong>Learn that a customer is of age, can cover the order, or lives where you ship. Never hold the birth date, the balance or the address.</strong></p>
+<p>Data you never receive is data you never have to store, secure or explain after a breach. Shrugbit lets a person answer your question with a zero-knowledge proof instead: a proof that a fact is true, such as being 21 or older, that does not carry the fact itself.</p>
+<blockquote>
+<p><strong>Preview.</strong> Part of Shrugbit, an alpha for the Mac. The cryptography has not had an outside review, and today's issuers are simulated. Do not rely on this for a legal age check, a credit decision or anything that needs a real credential.</p>
+</blockquote>
+<h2 id="what-you-get">What you get</h2>
+<p>You ask a yes-or-no question. The person answers on their own computer. You receive a proof that the answer is yes, and a private name (a pseudonym) that only you see. You never receive the value.</p>
+<ul>
+<li>A yes you can check yourself, with no network call.</li>
+<li>A private name for each customer, the same on each visit to you and different at every other shop.</li>
+<li>A proof tied to one order, for an AI agent buying for someone.</li>
+<li>A way to say thanks: your own words and a code for your own service, shown to the person and kept only on a yes.</li>
+</ul>
+<p>The verification code is in <code>src/verify/</code> (the request format in <code>src/verify/protocol.ts</code>, the deals in <code>src/verify/deals.ts</code>).</p>
+<h2 id="how-a-zero-knowledge-proof-works-here">How a zero-knowledge proof works here</h2>
+<p>The value stays on the person's computer, sealed inside a commitment: a number that fixes the value without showing it. Where a fact needs vouching, an issuer signs the commitment. The proof then shows that the sealed value meets your question (at least 21, at least an amount, one of the countries you listed) without opening it. You check the proof and the issuer's signature yourself.</p>
+<p>The constructions are published ones, Sigma protocols and range proofs, written for this project in <code>src/market/zk.ts</code>. They have not had an outside review.</p>
+<h2 id="questions-you-can-ask">Questions you can ask</h2>
+<ul>
+<li><strong>Adult:</strong> you learn the person is 21 or older, a fixed age you cannot change; never the birth date or name. An issuer vouches.</li>
+<li><strong>Senior:</strong> the same, for a senior price, at a fixed 65 or older.</li>
+<li><strong>Region:</strong> the person is in one of the countries you listed; never which, never the address. An issuer vouches.</li>
+<li><strong>Funds:</strong> at least the amount you asked; never the balance, account or transactions. An issuer vouches.</li>
+<li><strong>Budget:</strong> the person says their budget reaches your amount. It is their own word, and the result says so.</li>
+<li><strong>Sign-in:</strong> a pseudonym unique to your shop. No one needs to vouch.</li>
+</ul>
+<p>You also learn which issuer vouched, which narrows who the person may be if an issuer is small. A yes still tells you something: a yes to a list can name the value exactly, and answers to thresholds narrow an amount.</p>
+<h2 id="rules-for-requesters">Rules for requesters</h2>
+<ul>
+<li>A request is signed with your key. Your identity is a web origin. A callback must share your origin.</li>
+<li>Keep a record of nonces and commitments you have seen, so a proof cannot be used twice.</li>
+<li>Trust each issuer only for the facts it is listed for. A bank can vouch for a balance, not an age. The choice of issuers is yours.</li>
+<li>Bind a sign-in to the browser that started it. A stranger can start a sign-in on your site, forward the link, and wait for the other person's answer to arrive at your callback. Before you send the person to Shrugbit, set a cookie naming the request's nonce, and accept the answer only when it is there and matches.</li>
+</ul>
+<h2 id="a-proof-tied-to-one-order">A proof tied to one order</h2>
+<p>For an AI agent buying for someone, a request can carry a nonce derived from the order. A proof for any other order, for a total it does not cover, or a second time is refused. You learn the order fits; you do not learn how much more there is to spend. A proof shows an amount is covered, not that money will move. Payment stays with you and your card network. Shrugbit holds no money and sees no payment.</p>
+<h2 id="what-a-person-can-do-to-you">What a person can do to you</h2>
+<p>Refuse, with no reason. Answer differently on another day. Set a standing answer, which answers at most once a minute for a given asker.</p>
+<p>Each person allows a limited number of different questions per fact per month, across all askers, and a limited number per asker, so a ladder of questions cannot narrow a value quickly. It slows narrowing; it does not make it impossible, and the person sees every question.</p>
+<p>For the tools an app calls to ask, see <a href="../for-app-makers/">For app makers</a>. For what the previews do not cover, see <a href="../limits/">Limits</a>.</p>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/FOR-SHOPS.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../for-app-makers/"><small>Previous</small><b>For app makers</b></a><a class="next" href="../server/"><small>Next</small><b>A server you rent</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

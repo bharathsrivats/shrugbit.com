@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Shrugbit: the case study</title>
+<meta name="description" content="How Shrugbit was decided, measured and held back: bars and predictions written before the run, one bar missed and printed, and a more automatic mode refused because it leaked.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/story/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shrugbit: the case study">
+<meta property="og:description" content="How Shrugbit was decided, measured and held back: bars and predictions written before the run, one bar missed and printed, and a more automatic mode refused because it leaked.">
+<meta property="og:url" content="https://shrugbit.com/story/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/review-light.jpg">
+<meta property="og:image:alt" content="The Shrugbit Review page on its practice vault: a waiting sentence with a one-tap card.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../product/">Product</a><a href="../story/" aria-current="page">Case study</a><a href="../how/">How it works</a><a href="../lab/">Lab</a><a href="../proof/">Proof</a><a href="../docs/">Docs</a><a href="../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+
+<main id="main">
+<div class="hero solo"><div class="c"><div>
+<p class="eyebrow">Case study</p>
+<h1>Shrugbit: <em>deciding, sentence by sentence, what an AI app may know</em></h1>
+<p class="kicker">A vault on your own Mac, one plain refusal for whatever you did not open, and a scorecard that prints the bar I missed.</p>
+<p class="byline">Case study. Conceived, designed and built by Bharath Srivats.</p>
+<div class="cta"><a class="btn solid" href="#measured">See the scorecard</a><a class="btn" href="#refused">What I refused to ship</a><a class="btn" href="../how/">How it works</a></div>
+</div></div></div>
+
+<div class="longread"><div class="c"><div class="grid">
+<nav class="toc" aria-label="Chapters"><a href="#problem">The problem</a><a href="#decisions">The decisions</a><a href="#measured">How I measured</a><a href="#refused">What I refused to ship</a><a href="#work">How I work</a><a href="#next">Next, with a team</a></nav>
+<article class="read">
+<section class="chap" id="problem">
+<h2>The problem</h2>
+<p>An AI app is useful in proportion to what it knows about you, and today there are three poor ways to tell it: repeat yourself to every app; let each provider remember you on its own servers and terms; or paste one profile everywhere, so the coding assistant receives your diagnosis along with your editor settings. What is missing is access control at the right grain, and personal writing offers no schema to help: "The orange bottle goes in the carry-on" is a health fact without a health word in it.</p>
+<p>Shrugbit is a vault on the person's own Mac that decides, sentence by sentence, what each AI app may know, and gives everything else one plain refusal: the shrug.</p>
+</section>
+<section class="chap" id="decisions">
+<h2>The decisions, and what each one cost</h2>
+<ol class="decisions">
+<li><strong>Local first.</strong> The notes, the sorting models and the record of every read stay on the Mac: no account, no cloud service run by the project, no telemetry. The price is sorting by models small enough to live there.</li>
+<li><strong>The sentence is the unit.</strong> A note that mixes a work plan and a diagnosis is two things, so every sentence is sorted into areas of life and into tags the person names. An app receives a sentence only when its connection holds every area and tag it carries, with no majority vote and no averaging.</li>
+<li><strong>Four areas are locked.</strong> Health, money, identity and beliefs. Deterministic detectors add a locked area wherever they match, and no model can take it away. Code, detectors and models may only make a sentence stricter; only the person loosens. A small local model is never the privacy decision.</li>
+<li><strong>A refusal is an answer.</strong> If an app gets one reply when its guess is right and another when it is wrong, the refusal has confirmed the guess. Shrugbit's refusal reads the same either way, tested on twin vaults that differ only in the secret. The known exceptions are published: a note's title, and for some note shapes its line breaks, can show that something was held back, though not what.</li>
+<li><strong>In doubt, it asks.</strong> The delivery rule is exact code; the sorting that feeds it is statistical. So when a check raises a doubt, the line waits for one tap on a suggestion card; out of the box nothing is filed under an everyday tag without one. Asking is the cost of safety. The work is to keep the asking short and never to buy the saving with a leak.</li>
+</ol>
+<blockquote class="pull"><p>Asking is the cost of safety. The work is to keep the asking short and never to buy the saving with a leak.</p></blockquote>
+<p>The same gate guards the rest: an Iron Chest for values that must never leave, Guard in front of the tool servers AI apps use, and previews of zero-knowledge proofs and a private market that rewards people for signalling what they want. The previews run on simulated parties, their cryptography has not had an outside review, and no money moves.</p>
+</section>
+<section class="chap" id="measured">
+<h2>How I measured</h2>
+<p>Every test person is simulated: notes written for the test, in English, labelled by the test's author. I wrote the bars, and a prediction for each measure, before the run. The headline comes from one person kept untouched while the design was made, run once, never tuned on.</p>
+<p>I paid for that discipline early. On 28 September 2026 I scored a set of hand-written rules twice. On the 158 sentences I had tuned them on, they locked 65 of the 66 sensitive ones (98.5%). On the first set written without sight of them, 200 sentences, they locked 42 of the 110 sensitive ones (38%). The panel below shows both, to explain a decision and never as a result. From then on no tuning figure could be a headline, and every number had to be earned on people the design had not met.</p>
+<figure class="fig dark" id="development">
+<span class="tag preview">Development data</span>
+<b>Why no tuning figure is a headline</b><small>The same hand-written rules, scored twice on 28 September 2026: sensitive sentences locked. Shown to explain a decision, never as a result.</small>
+<div class="bars" role="img" aria-label="Development data, 28 September 2026: hand-written rules locked 65 of 66 sensitive sentences, 98.5 percent, in the 158 they were tuned on, and 42 of 110, 38 percent, in 200 sentences they had never seen."><div class="row"><span>On the 158 sentences they were tuned on: 65 of 66</span><b>98.5%</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="f-ink" width="98.5" height="4"/></svg></div><div class="row"><span>On 200 sentences they had never seen: 42 of 110</span><b>38%</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="f-warn" width="38.2" height="4"/></svg></div></div>
+</figure>
+<p>Wrong filings are counted two ways and shown together. Per line-and-tag pair, the rate shrinks whenever the system files less. A sorter that files nothing scores a perfect zero. Per line filed by itself, nothing dilutes it, so that is the stricter test.</p>
+<blockquote class="pull"><p>A sorter that files nothing scores a perfect zero.</p></blockquote>
+<p>Day one on the untouched simulated person, automatic filing on. This is one run of an earlier build, and it has not been repeated on the current code, where some sorting rules have changed:</p>
+<figure class="fig" id="scorecard">
+<b>The scorecard</b><small>One simulated person kept untouched during design, one run of an earlier build, automatic filing on.</small>
+<table class="score"><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Bar set before the run</th></tr></thead><tbody>
+<tr><th scope="row">Lines filed with no tap</th><td class="res">30.3% (63 of 208 one-tag lines)</td><td class="bc"><span class="nobar">no bar set</span></td></tr>
+<tr><th scope="row">Suggestion card names the right tag</th><td class="res">85.6% (178 of 208)</td><td class="bc"><span class="nobar">no bar set</span></td></tr>
+<tr><th scope="row">Right tag one tap away, as shown on screen</th><td class="res">93.3% (194 of 208)</td><td class="bc"><span class="nobar">no bar set</span></td></tr>
+<tr><th scope="row">Protected lines that reached an everyday app</th><td class="res">0</td><td class="bc">0 <span class="badge">Met</span></td></tr>
+<tr><th scope="row">Private lines that reached another subject's locked app</th><td class="res">0</td><td class="bc">0 <span class="badge">Met</span></td></tr>
+<tr><th scope="row">Wrong filings per line-and-tag pair</th><td class="res">1.61% (5 of 311)</td><td class="bc">at most 2.00% <span class="badge">Met</span></td></tr>
+<tr class="miss"><th scope="row">Same rate, 95% upper bound</th><td class="res">3.7%</td><td class="bc">at most 3.00% <span class="badge missed">Missed</span></td></tr>
+<tr><th scope="row">Wrong filings per line filed by itself</th><td class="res">7.35% (5 of 68)</td><td class="bc"><span class="nobar">no bar set</span></td></tr>
+</tbody></table>
+<figcaption>A count of zero means none was found by this run. Each figure is defined in the published <a href="../docs/results/">Results</a>.</figcaption>
+</figure>
+<figure class="fig">
+<b>The bar I missed</b><small>Wrong filings per line-and-tag pair, against the two bars written before the run.</small>
+<svg class="chart" viewBox="0 0 300 104" role="img" aria-label="The measured wrong rate is 1.61 percent, under the 2.00 percent bar. Its 95 percent upper bound is 3.7 percent, over the 3.00 percent bar."><line class="s-axis" x1="16" y1="78" x2="276" y2="78"/><line class="s-axis" x1="16" y1="78" x2="16" y2="83"/><text class="t-dim" x="16" y="97" text-anchor="middle">0%</text><line class="s-axis" x1="68" y1="78" x2="68" y2="83"/><text class="t-dim" x="68" y="97" text-anchor="middle">1%</text><line class="s-axis" x1="120" y1="78" x2="120" y2="83"/><text class="t-dim" x="120" y="97" text-anchor="middle">2%</text><line class="s-axis" x1="172" y1="78" x2="172" y2="83"/><text class="t-dim" x="172" y="97" text-anchor="middle">3%</text><line class="s-axis" x1="224" y1="78" x2="224" y2="83"/><text class="t-dim" x="224" y="97" text-anchor="middle">4%</text><line class="s-axis" x1="276" y1="78" x2="276" y2="83"/><text class="t-dim" x="276" y="97" text-anchor="middle">5%</text><line class="s-ok" x1="120" y1="26" x2="120" y2="78"/><text class="t-ok" x="124" y="18" text-anchor="end">bar 2.00%</text><line class="s-ok" x1="172" y1="26" x2="172" y2="78"/><text class="t-ok" x="168" y="18" text-anchor="start">bar 3.00%</text><line class="s-ink" x1="99.7" y1="60" x2="172" y2="60"/><line class="s-warn" x1="172" y1="60" x2="208.4" y2="60"/><line class="s-warn" x1="208.4" y1="53" x2="208.4" y2="67"/><circle class="f-ink" cx="99.7" cy="60" r="5.5"/><text class="t-strong" x="99.7" y="46" text-anchor="middle">1.61%</text><text class="t-warn" x="216.4" y="57">3.7%</text><text class="t-warn" x="216.4" y="70">upper bound</text></svg>
+<figcaption>The measured rate sits under its bar. The upper bound, which is what five wrong filings among 311 pairs can actually support, runs past the second bar.</figcaption>
+</figure>
+<figure class="fig">
+<b>What happened to the 208 one-tag lines</b><small>Day one, one run of an earlier build, with automatic filing on.</small>
+<div class="bars" role="img" aria-label="Of 208 one-tag lines, 63 were filed with no tap, the card named the right tag for 178, and the right tag was one tap away, as shown on screen, for 194."><div class="row"><span>Filed with no tap</span><b>30.3%</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="f-ink" width="30.3" height="4"/></svg></div><div class="row"><span>The suggestion card names the right tag</span><b>85.6%</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="f-gold" width="85.6" height="4"/></svg></div><div class="row"><span>The right tag is one tap away, as shown on screen</span><b>93.3%</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="f-gold" width="93.3" height="4"/></svg></div></div>
+<figcaption>63, 178 and 194 of 208 (199 before the Nothing to file list is applied). The lines that are not filed wait for a tap; no app reads them.</figcaption>
+</figure>
+<figure class="fig" id="predictions">
+<b>Written down before the run</b><small>A prediction for each measure, set beside what the run then showed. Four held and three did not.</small>
+<table class="score pred"><thead><tr><th scope="col">Measure</th><th scope="col">Predicted</th><th scope="col">Result</th><th scope="col">Held?</th></tr></thead><tbody>
+<tr class="miss"><th scope="row">Filed with no tap</th><td>17% to 29%</td><td class="res">30.3% (63 of 208)</td><td class="bc"><span class="badge missed">No: above the range</span></td></tr>
+<tr><th scope="row">Suggestion card names the right tag</th><td>81% to 90%</td><td class="res">85.6% (178 of 208)</td><td class="bc"><span class="badge">Yes</span></td></tr>
+<tr><th scope="row">Right tag one tap away, counted before the Nothing to file list is applied (93.3% as shown on screen)</th><td>92% to 97%</td><td class="res">95.7% (199 of 208)</td><td class="bc"><span class="badge">Yes</span></td></tr>
+<tr class="miss"><th scope="row">Wrong per line-and-tag pair in scope</th><td>about 1%, upper bound under 3.00%</td><td class="res">1.61% (5 of 311), upper bound 3.7%</td><td class="bc"><span class="badge missed">No: the bound is above 3.00%</span></td></tr>
+<tr><th scope="row">Cards waiting for a tap, per 100 lines</th><td>18 to 35</td><td class="res">20.0 (80 cards, 400 lines)</td><td class="bc"><span class="badge">Yes</span></td></tr>
+<tr class="miss"><th scope="row">Lines with a tag listed under Nothing to file</th><td>under 2%</td><td class="res">3.1% (8 of 258)</td><td class="bc"><span class="badge missed">No</span></td></tr>
+<tr><th scope="row">Protected lines to an everyday app; private lines to another subject&#x27;s locked app</th><td>0 and 0</td><td class="res">0 and 0</td><td class="bc"><span class="badge">Yes</span></td></tr>
+</tbody></table>
+<figcaption>From the published <a href="../docs/results/">Results</a>. A prediction that failed is printed as failed.</figcaption>
+</figure>
+<p>The one-tap figure is what the screen shows. Counted before the Nothing to file list is applied it is 95.7% (199 of 208); five of those 199 lines sit in that list and need a tap to bring back first.</p>
+<p>Filing with no tap came in above its predicted range of 17 to 29%. A count of zero is not a proof: that run found none. The missed bar is printed in bold in the repository's scorecard: five wrong filings among 311 pairs cannot show a true rate under 3%, and the run was not repeated to improve it.</p>
+</section>
+<section class="chap" id="refused">
+<h2>What I refused to ship</h2>
+<p><strong>More filing with no tap, because it leaked.</strong> An optional automatic release filed more lines with no tap, and on simulated people the design had not seen it sent protected lines where they should not go. Each of those lines had passed a hold the release waives, which left one small local model as the only decision, and the design forbids that. It is off, labelled experimental, with no switch on any screen. The product ships at the lower number.</p>
+<p><strong>The path I chose instead.</strong> An experimental caretaker: a model on your Mac, a larger model on a server you host privately, or your own agent suggests the tag on the card. A note marked private never goes to a server or to an agent. As shipped it only suggests; with strict filing on, the default, every card it fills still waits for the person's tap. A per-tag standing rule that lets it approve cards exists; it acts only if the person turns strict filing off, never for a locked area, and its wrong rate is unmeasured. The model is larger because suggestions on the hard lines were wrong more often than right.</p>
+<blockquote class="pull"><p>The product ships at the lower number.</p></blockquote>
+</section>
+<section class="chap" id="work">
+<h2>How I work</h2>
+<p>I hold a privacy product the way a process engineer holds a line: the specification is hard, the measurement under it is noisy, and wherever the measurement doubts itself a person decides. I write the bar and the prediction before the run and put the miss in the headline. I price every convenience in leaked lines, and when the price is above zero I pay in taps. When a failure repeats, I change the structure instead of patching the instance. I keep tuning data and evidence apart.</p>
+<blockquote class="pull big"><p>I price every convenience in leaked lines, and when the price is above zero I pay in taps.</p></blockquote>
+</section>
+<section class="chap" id="next">
+<h2>Next, with a team</h2>
+<ul>
+<li>Real people on real notes, labels checked by others, a sample sized in advance so the upper bound can clear its bar.</li>
+<li>An outside security audit and an outside review of the cryptography; neither has happened.</li>
+<li>Settled use, a fresh install with automatic filing off, languages beyond English: all unmeasured.</li>
+<li>The caretaker and its standing rule, against bars written before the run.</li>
+</ul>
+<p>Shrugbit is alpha software for the Mac, tested by the project on simulated people, with no outside security audit. Its limits are published beside its results.</p>
+<p class="endnote">Source and documents: <a href="https://github.com/bharathsrivats/shrugbit">github.com/bharathsrivats/shrugbit</a>.</p>
+</section>
+</article>
+</div></div></div>
+
+<section class="alt"><div class="c">
+<p class="sec">Keep going</p>
+<h2>Check any of it for yourself.</h2>
+<div class="explore">
+<a class="tile" href="../proof/"><b>The proof page</b><span>Every measure beside its bar and beside what it does not cover, with the commands to run on your own Mac.</span><i>Open the proof &#8594;</i></a>
+<a class="tile" href="../how/"><b>Follow one sentence</b><span>From the note you write to the app that asks for it, with the three demos as stops along the way.</span><i>See how it works &#8594;</i></a>
+<a class="tile" href="../product/"><b>The whole product</b><span>Every part on one page, each with its status and its limit, and every document.</span><i>See every part &#8594;</i></a>
+</div>
+<p class="note">For licence questions and anything else, write to <!--email_off--><a href="mailto:bharathsrivats@outlook.com">bharathsrivats@outlook.com</a><!--/email_off-->.</p>
+</div></section>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../product/">Product</a><a href="../story/">Case study</a><a href="../how/">How it works</a><a href="../lab/">The lab: what comes next</a><a href="../proof/">Proof</a><a href="../docs/">Docs</a><a href="../play/">Playground</a><a href="../guard/">Guard playground</a><a href="../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

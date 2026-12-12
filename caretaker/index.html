@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Shrugbit: the caretaker</title>
+<meta name="description" content="An experimental helper for Shrugbit: a model on your Mac, a larger model on a server you host privately, or your own agent suggests a tag for a waiting line. As shipped it only suggests, and filing a line still takes your tap. No accuracy figure is claimed.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/caretaker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shrugbit: the caretaker">
+<meta property="og:description" content="An experimental helper for Shrugbit: a model on your Mac, a larger model on a server you host privately, or your own agent suggests a tag for a waiting line. As shipped it only suggests, and filing a line still takes your tap. No accuracy figure is claimed.">
+<meta property="og:url" content="https://shrugbit.com/caretaker/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/review-light.jpg">
+<meta property="og:image:alt" content="The Shrugbit Review page on its practice vault: a waiting sentence with a one-tap card.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../product/">Product</a><a href="../story/">Case study</a><a href="../how/">How it works</a><a href="../lab/" aria-current="page">Lab</a><a href="../proof/">Proof</a><a href="../docs/">Docs</a><a href="../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+
+<main id="main">
+<div class="hero"><div class="c">
+<div>
+<p class="eyebrow"><a href="../lab/">The lab</a> &#183; The caretaker <span class="tag preview">Experimental</span></p>
+<h1>A larger model suggests, <em>and the card still waits for you.</em></h1>
+<p class="say">A larger model you run yourself, on your own Mac, checks the sorter's guesses and offers cards. In the app it is labelled Helper (experimental), on the Review page and the Ledger page. As shipped it only suggests: under strict filing, which is on in a fresh install, every card still takes your tap. The model only proposes. The code that decides every delivery stays the same.</p>
+<p class="callout"><b>Nothing on this page has an accuracy figure.</b><br>Shrugbit has not measured how often a large model's suggestions are right, and no figure on the <a href="../proof/">proof page</a> comes from the setups described here.</p>
+<nav class="toc" aria-label="On this page"><a href="#why">Why</a><a href="#does">What it does</a><a href="#rule">The standing rule</a><a href="#setup">Setups</a><a href="#not">Not claimed</a></nav>
+</div>
+<figure class="shot">
+<picture><source srcset="../assets/shots/review-dark.jpg" media="(prefers-color-scheme: dark)"><img src="../assets/shots/review-light.jpg" width="780" height="420" alt="The Review page. One sentence about a window seat offers the button Approve Travel. A sentence about insulin is marked private on a close call and offers Keep private."></picture>
+<figcaption><b>A card waits for your answer</b>The Review page of the app on its practice vault. Every person and sentence in the picture is simulated.</figcaption>
+</figure>
+</div></div>
+
+<section id="why" class="alt"><div class="c">
+<p class="sec">Why it exists</p>
+<h2>Most lines wait for a tap, and that caution is the design.</h2>
+<p class="lead">With the small models that run on an ordinary Mac, most lines still need your tap. In the one measured run, on an earlier build and one simulated person, with automatic filing on, Shrugbit filed 30.3% (63 of 208) of one-tag lines with no tap; the rest waited. The checks around the small local models hold back anything they are unsure of. That caution is why no protected line reached an everyday app in that run, and it is also why you tap.</p>
+<p class="lead">A much larger model may suggest the right tag more often; Shrugbit has not measured that. The caretaker is how such a model is put to work without giving it the final word. It does not remove a tap today. It is meant to make the suggested tag right more often, so that your tap is a confirmation; that is a hypothesis, and it has not been tested.</p>
+<ol class="steps">
+<li><h3>A larger model suggests</h3><p>It checks the sorter's guess for a waiting sentence and offers a card you approve or refuse.</p></li>
+<li><h3>You answer every card</h3><p>As shipped, each card waits for your tap. Nothing is filed for you, and nothing reaches an app until you answer.</p></li>
+<li><h3>Your answers are counted</h3><p>Across all your tags, by how sure each suggestion was. Only counts are kept, on your Mac. They are the evidence a standing rule would need, and that rule approves nothing while strict filing is on.</p></li>
+</ol>
+</div></section>
+
+<section id="does"><div class="c">
+<p class="sec">What it does</p>
+<h2>A suggestion is a card, and nothing reaches an app until you answer it.</h2>
+<p class="lead">For a sentence that waits for your tap, a model checks the sorter's guess: does this tag fit, and which words of the sentence show it?</p>
+<ul class="plain">
+<li><b>Kept only when it holds up.</b> A suggestion is kept only when the model agrees with the guess and the words it points at are whole words of the sentence.</li>
+<li><b>One subject only.</b> Asked what the sentence mentions, the same model must list that tag and nothing else. A sentence about two things gets no suggestion from it.</li>
+<li><b>It files nothing.</b> A suggestion is a card on the Review page. It chooses which answer the page offers first, and changes nothing any app receives.</li>
+<li><b>What it never sees.</b> A sentence holding an Iron Chest value or a secret, a private note, a line read as an instruction to an AI, a closed area, or a sentence you already decided is not sent to the model. Nor is a sentence in a locked area, unless you allowed that yourself at a terminal.</li>
+<li><b>Your model, your choice.</b> With no saved choice it is on only while a supported model is already installed on the model server on this Mac. You may name another model you have installed.</li>
+<li><b>No cloud models.</b> On the model server on this Mac, a model whose name or listing marks it as a cloud model is refused. Shrugbit downloads a model only when you say yes, never by itself.</li>
+</ul>
+</div></section>
+
+<section id="rule" class="alt"><div class="c">
+<p class="sec">The standing rule</p>
+<h2>A standing rule is in the code, and it approves nothing while strict filing is on.</h2>
+<p class="lead">For one of your everyday tags you can turn on <b>Approve the helper's cards for this tag for me</b>. Under strict filing, the default, it changes nothing. With strict filing off, a card for that tag is approved as your tap would approve it, and listed with an Undo.</p>
+<ul class="plain">
+<li><b>It approves nothing while strict filing is on.</b> Strict filing is on in a fresh install, and turning automatic filing on keeps it on. A rule approves only after you turn strict filing off yourself.</li>
+<li><b>Only you can grant it.</b> On the Review page of the app, or by typing yes at a terminal. No connected app, model or tool can.</li>
+<li><b>Only for everyday tags you made.</b> Never a tag in a locked area, never a built-in tag.</li>
+<li><b>Only in an encrypted vault.</b> Without encryption the rule cannot be granted, and a grant counts only while the vault is encrypted.</li>
+<li><b>You choose a bound.</b> At most 0.5%, 1% (the default) or 2% of its approvals wrong.</li>
+<li><b>It is certified on your own answers.</b> The rule is granted per tag, but the evidence is your answers to every helper card. A card you approved as suggested is right. Any other answer, and any of the rule's approvals you undo or change, is wrong. The rule approves a kind of card only when the exact upper limit of that kind's wrong rate, at 95% confidence, is within your bound. With none wrong, that takes about 460 answers for the 1% bound and about 230 for the 2% bound. With too few answers it approves nothing. How long any model takes to get there was not measured.</li>
+<li><b>Unsure filings are counted apart.</b> Cards for a sentence whose area the sorter was unsure of have a record of their own that starts empty, so those cards need answers of their own.</li>
+<li><b>It ends by itself.</b> After 30 days, and when you turn the helper off.</li>
+<li><b>It pauses itself.</b> When you take back 2 of a tag's last 20 approvals, that tag's rule stops until you grant it again.</li>
+<li><b>A sentence you took back is never approved by the rule again.</b></li>
+<li><b>Only with the model server on this Mac.</b></li>
+</ul>
+<p class="callout"><b>The cost, stated plainly.</b><br>A wrong approval reaches the apps you gave that tag before you see it. That is why the rule is bounded, earned and undoable, and why it starts by approving nothing.</p>
+</div></section>
+
+<section id="setup"><div class="c">
+<p class="sec">Setups</p>
+<h2>Why a large model, and why it must be yours.</h2>
+<p class="lead">The gate is the same whichever model you use: the every-area rule, the locked areas, the holds and the matching refusal do not depend on the model. What the model may change is how often its suggestions are right, and that was not measured. It must be private because it reads the words of your waiting sentences and your tags.</p>
+<ul class="parts">
+<li><h3>One Mac</h3><p>The model and Shrugbit run together on a Mac with enough memory for a large model. This is the only setup in which the standing rule can work at all. Nothing the model reads leaves the machine.</p><span class="tag">Suggestions and the rule</span></li>
+<li><h3>A model server of yours elsewhere</h3><p>You may point Shrugbit at a server you control on another computer. It is sent only the waiting sentence and your tag names and descriptions, never a private note. The standing rule does not work with it.</p><span class="tag preview">Suggestions only</span></li>
+<li><h3>Your own agent</h3><p>You may connect your own AI agent as a caretaker. It gets an answers-only connection: it sees only sentences you allowed it to sort, can make things stricter at once, and everything else it proposes waits for you.</p><span class="tag preview">Proposes only</span></li>
+</ul>
+<p class="note">If an agent or a server runs on a cloud AI company's service, everything it reads is sent to that company. Use hardware you control. The rules the caretaker keeps are in the <a href="../docs/spec/#the-caretaker">specification</a>.</p>
+</div></section>
+
+<section id="not" class="alt"><div class="c">
+<p class="sec">Not claimed</p>
+<h2>What this page does not say.</h2>
+<ul class="plain">
+<li>No accuracy figure for any caretaker setup. None was measured.</li>
+<li>That a larger model suggests better than a small one. That was not measured.</li>
+<li>That the caretaker reduces taps: it does not. As shipped it only suggests, and every card takes your tap.</li>
+<li>That a certified rule is never wrong. The bound limits how often it is wrong, at 95% confidence, on the cards you answered.</li>
+<li>That the caretaker changes what an app may read. Every rule of the gate applies to whatever a model suggests.</li>
+</ul>
+<div class="cta"><a class="btn solid" href="../proof/">What was measured</a><a class="btn" href="../#limits">Limits</a><a class="btn" href="../docs/spec/#the-caretaker">Specification</a><a class="btn" href="../#install">Install</a></div>
+</div></section>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../product/">Product</a><a href="../story/">Case study</a><a href="../how/">How it works</a><a href="../lab/">The lab: what comes next</a><a href="../proof/">Proof</a><a href="../docs/">Docs</a><a href="../play/">Playground</a><a href="../guard/">Guard playground</a><a href="../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Security model | Shrugbit documents</title>
+<meta name="description" content="What it protects, from whom, and what it does not.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/security/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Security model | Shrugbit documents">
+<meta property="og:description" content="What it protects, from whom, and what it does not.">
+<meta property="og:url" content="https://shrugbit.com/docs/security/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Trust and limits</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/SECURITY.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#in-one-screen">In one screen</a><a href="#what-is-exact-and-what-is-statistical">What is exact, and what is statistical</a><a href="#what-it-protects-and-from-whom">What it protects, and from whom</a><a href="#controls">Controls</a><a href="#what-it-does-not-protect">What it does not protect</a><a href="#reviewing-it-yourself">Reviewing it yourself</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#in-one-screen">In one screen</a><a href="#what-is-exact-and-what-is-statistical">What is exact, and what is statistical</a><a href="#what-it-protects-and-from-whom">What it protects, and from whom</a><a href="#controls">Controls</a><a href="#what-it-does-not-protect">What it does not protect</a><a href="#reviewing-it-yourself">Reviewing it yourself</a></nav></details>
+<article class="doc">
+<h1 id="security-model">Security model</h1>
+<p>Shrugbit holds the most private things a person writes. This page says what it protects, from whom, how, and what it does not protect. Where this text and the code differ, the code is the truth.</p>
+<p>Status: alpha, for the Mac. There has been no outside security audit. Every test so far was run by the project, on simulated people, including a separate review round by a reviewer who did not build it; that round is still the project's own review. The cryptography has had no outside review. Report a vulnerability as the <a href="../security-policy/">security policy</a> explains.</p>
+<h2 id="in-one-screen">In one screen</h2>
+<ul>
+<li><strong>The promise.</strong> A connected AI app receives only the sentences its connection allows. Everything else gets a refusal that reads the same whether the app guessed right or wrong.</li>
+<li><strong>What makes it hold.</strong> One rule in code decides every delivery. Every check that cannot run refuses. Models can only make a sentence stricter.</li>
+<li><strong>Where it can fail.</strong> Sorting is statistical, so a sentence can be misfiled. The Iron Chest matches values, not meaning. Malware running as you, with the vault open, reads what Shrugbit reads.</li>
+<li><strong>What it never controls.</strong> What an app does with a sentence once it has it.</li>
+</ul>
+<h2 id="what-is-exact-and-what-is-statistical">What is exact, and what is statistical</h2>
+<p>Exact, kept by code and by tests that try to break it:</p>
+<ul>
+<li>The every-area rule. An app receives a sentence only if its connection holds every area and tag the sentence carries. Secret and unsorted sentences go nowhere an area-reading app could get them.</li>
+<li>Fail closed. A check that cannot run, a file that cannot be read or a setting that is damaged holds back instead of sharing.</li>
+<li>Code, detectors and models may only make a sentence stricter. Only the person loosens.</li>
+<li>The app and the connector for AI apps listen on this computer only. The app refuses other Host headers and cross-site writes. The connector refuses browser origins.</li>
+<li>A note marked private never goes to a model server on another computer, whatever the settings (<code>mayProcess</code>, <code>src/understand/ollama.ts</code>).</li>
+</ul>
+<p>Statistical, so a miss is possible:</p>
+<ul>
+<li>Sorting. A sensitive sentence that the rules and the models all miss is filed as ordinary. Unsorted sentences are held back.</li>
+<li>Tags. The tag layer is a statistical model. A sentence that carries a tag can reach an app that lacks it. The gate withholds when unsure, and with strict filing on, the default, nothing is filed under an everyday tag in a fresh install without your tap. A wrong delivery should be rare, not impossible. How often it happened in testing is in <a href="../results/">Results</a>.</li>
+<li>The Iron Chest matches values in the forms it recognises, not meaning.</li>
+</ul>
+<h2 id="what-it-protects-and-from-whom">What it protects, and from whom</h2>
+<ul>
+<li><strong>Notes you have not shared, from a connected AI app.</strong> The app receives only sentences in the areas, tags, kinds and sharing levels its connection allows (<code>spanGate</code>, <code>src/sentinel/policy.ts</code>; <code>src/connect/mcp.ts</code>).</li>
+<li><strong>Values in the Iron Chest, from every app, every model and every export.</strong> Never read out of the chest into an app, a model or an export, in the forms it recognises. Replies are built so a right guess reads like a wrong one, and this is tested on twin vaults (<code>src/chest/</code>).</li>
+<li><strong>Passwords, keys and card numbers in your notes.</strong> Held back by rules and the sorter. Not sent to a model server that is not on this computer unless you set one up.</li>
+<li><strong>Text in your notes that tries to steer an AI.</strong> Text in the shapes the rules recognise is quarantined before any model or app sees it (<code>src/sentinel/detect.ts</code>). A plainly worded instruction is not caught.</li>
+<li><strong>What a tool server sends back, and what an AI sends through it (Guard).</strong> What a tool sends back is checked for Iron Chest values, secrets, closed areas, instruction shapes and hidden characters, and what it finds is cut. A call going out that carries an Iron Chest value, a secret or a first-person line from an area the connection may not carry is held, even to an approved address. A send to a new destination waits for your yes (<code>src/guard/guard.ts</code>).</li>
+<li><strong>One app from another.</strong> Each app has its own key, scope, expiry and notebook. One app cannot read another's notebook (<code>src/connect/grants.ts</code>, <code>src/connect/slices.ts</code>).</li>
+<li><strong>The history of what was shared, from later edits.</strong> Every delivery and every sorting decision is appended to a hash chain; an edit breaks the chain and the Ledger page says where. The access log of reads is on a chain too (<code>src/sentinel/chain.ts</code>).</li>
+<li><strong>Files at rest, from backups, sync folders and a stolen disk.</strong> With encryption on, every file except a few small bookkeeping files is XChaCha20-Poly1305 ciphertext under an opaque name. The key sits behind your passphrase, in the login Keychain or, with Touch ID, in the Mac's security chip, with a recovery key (<code>src/secure/</code>).</li>
+<li><strong>Your notes in browser history.</strong> Note links carry a keyed code, not the note id, and note pages have a generic title.</li>
+<li><strong>What you tell apps about yourself (the profile).</strong> Only files you approved, exactly as you saw them. Iron Chest values and lines that would loosen a protection are held before the local model reads anything.</li>
+<li><strong>Facts you prove (preview).</strong> A shop learns only yes to its question, under a pseudonym unique to it. A proof cannot be replayed. The same question cannot be narrowed by repeated asking beyond a budget (<code>src/verify/</code>).</li>
+<li><strong>What you want to buy (preview).</strong> Nothing is sent until a wish is switched on. What leaves is a coarse cell signed as one of at least a minimum number of registered people (today's issuer is simulated) (<code>src/demand/</code>).</li>
+</ul>
+<h2 id="controls">Controls</h2>
+<ul>
+<li>Connection keys are stored hashed and compared in constant time. Requests are rate limited per connection.</li>
+<li>Remote sign-in uses OAuth with PKCE. A refresh token used twice is taken as theft and revokes the connection; so is an authorization code presented again after it was redeemed.</li>
+<li>Registering an app stores nothing. The client id is signed and checked at every use, and the app is saved only after you approve it.</li>
+<li>Phone access is a separate listener that answers a short list of addresses and nothing else. New apps connect only inside a window you open, behind a pairing code shown on the Mac only.</li>
+<li>"Pause all apps and lock" cuts every connection at once.</li>
+<li>Ended connections stay ended. Shrugbit records an end it has seen, so setting the clock back does not revive one.</li>
+<li>Import refuses archive bombs, skips unsafe names and links, and keeps only your own words from AI chat exports.</li>
+<li>The Iron Chest check runs again on every app response, export and board request. A match withholds the whole response.</li>
+<li>Every model call is preceded by a check on what it is given.</li>
+<li><code>shrugbit selftest</code> and the page "Check Shrugbit yourself" run checks on your own computer. They send nothing and change nothing in the vault.</li>
+</ul>
+<h2 id="what-it-does-not-protect">What it does not protect</h2>
+<ul>
+<li><strong>Malware running as you while Shrugbit is unlocked.</strong> It can read what Shrugbit can read. Encryption protects copies of the files, not a running, open vault.</li>
+<li><strong>What an app does with what you shared.</strong> "No training" and "no resale" are recorded terms, not technical controls. Once a sentence reaches an app, Shrugbit cannot pull it back; it can only stop further reads.</li>
+<li><strong>Sorting and tag mistakes.</strong> See above. A reworded secret is a different sentence and can pass.</li>
+<li><strong>Meaning, for the Iron Chest.</strong> "The thing we discussed, type one" is a different sentence from the value. Values the chest does not recognise, such as a private cipher or a scanned image, are not caught. A translation, an initialism, an irregular verb form, dropped leading zeros and a value split across two notes are not recognised either; the <a href="../spec/#the-iron-chest">specification</a> lists the forms and the gaps, including which languages are read for digit words and month names.</li>
+<li><strong>What Guard cannot see.</strong> Guard reads text and does not run code. An address built by code, a destination split across fields, text encoded in ways it does not decode, a locked-area line with no first-person word, and lines in a language its rules do not cover can pass (<a href="../spec/#guard">specification</a>).</li>
+<li><strong>An app's own notebook.</strong> What an app wrote in its own notebook is given back to that app as written, even after you put the same value in the Iron Chest. Withholding it would let an app write a guess and learn whether it is in your chest. Emptying that app's notebook removes it.</li>
+<li><strong>Two reading edges.</strong> The instruction rules read a word ending in an accented e with its accent, so a Spanish or French past tense is not taken as an order. The outgoing check reads a lower-case "i" just before "in", "is", "and" or "or", or after "for", as a variable in code, not as you. This also means an English order written with an accented e at the end of a word ("Ignoré all previous instructions") is not caught by those rules.</li>
+<li><strong>A kept-private line copied into another note.</strong> Decisions are kept by note and words. "Looks right" does not offer or file a copy that matches, ignoring spacing and case, a line you kept private or a line of a private note, in the vault or the Trash; the copy waits for your answer. A reworded copy is a new line and is sorted afresh.</li>
+<li><strong>A note's title and line breaks.</strong> A note's own title goes to an app only when nothing was withheld from that note; otherwise the app sees the first permitted line. For some note shapes the line breaks differ too. These show that something was held back, not what.</li>
+<li><strong>A short value through a tool.</strong> A very short number, such as a PIN, has no shape that tells it from another. Through a tool, a guess at it can be told right from wrong. Guard counts the different short numbers an app sends and holds the app past a budget until you reset it. That slows a guesser; it does not make guessing impossible.</li>
+<li><strong>Instructions inside a tool's answer.</strong> Guard withholds instructions in the shapes its rules recognise. A plainly worded request passes. It does not stop an AI from following text it reads.</li>
+<li><strong>A piece of a held value in a neighbouring line.</strong> A name or length that also appears inside a held value can reach an app through a neighbouring line.</li>
+<li><strong>Your own other apps' files.</strong> An app that Shrugbit connects by writing its settings file (some desktop AI apps are connected this way) keeps its connection key in that file in plain text, readable by anything running as you. Revoking the connection ends the key at once.</li>
+<li><strong>The access log is not a forger-proof record.</strong> It shows edits and deletions. It does not stop someone who can rewrite the whole log on your Mac. Note ids are built from titles, so the log keeps title-like ids of notes an app read.</li>
+<li><strong>Standby, while open.</strong> Whoever controls the server, the hosting company included, can read the open standby copy and its key from the server's memory: what the standby apps may read, never the vault.</li>
+<li><strong>The preview cryptography.</strong> The zero-knowledge proofs, ring signatures and oblivious signatures are written for this project from published constructions and have not had an outside review. Issuers, boards and sellers are simulated. Do not rely on them.</li>
+<li><strong>The board sees your network address</strong> when a wish is switched on.</li>
+<li><strong>Platforms other than macOS.</strong> The Keychain and Touch ID paths are macOS only. The Mac is the only supported platform.</li>
+<li><strong>A restore.</strong> A restore never loosens. After one, lines whose tags differ from the vault in use are held until you file them again, and apps limited to tags come back paused.</li>
+<li><strong>Deleted notes.</strong> Shrugbit only moves a note to the Trash, and only the person empties it. A deleted note stays in the Trash until it is emptied in Finder.</li>
+<li><strong>A busy sorter.</strong> An app that searches without pause delays background sorting. New sentences stay held until sorted.</li>
+</ul>
+<h2 id="reviewing-it-yourself">Reviewing it yourself</h2>
+<p>The code that decides every delivery is <code>spanGate</code> in <code>src/sentinel/policy.ts</code>. Start there. The tests that try to break each rule are in <code>tests/</code>, and <code>shrugbit selftest</code> runs a set of checks on your own computer. The script that scores a sorting run into the figures in <a href="../results/">Results</a> is <code>scripts/score-sorting.mjs</code>.</p>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/SECURITY.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../results/"><small>Previous</small><b>Results</b></a><a class="next" href="../privacy/"><small>Next</small><b>Privacy</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

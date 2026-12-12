@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Rewards for your signal | Shrugbit documents</title>
+<meta name="description" content="Rewards and paid questions. Preview.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/rewards/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rewards for your signal | Shrugbit documents">
+<meta property="og:description" content="Rewards and paid questions. Preview.">
+<meta property="og:url" content="https://shrugbit.com/docs/rewards/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Product</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/REWARDS.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#in-plain-words">In plain words</a><a href="#the-limits">The limits</a><a href="#what-the-seller-learns">What the seller learns</a><a href="#how-it-works">How it works</a><a href="#why-a-code-cannot-be-linked-to-its-claim">Why a code cannot be linked to its claim</a><a href="#paid-questions-preview">Paid questions (preview)</a><a href="#limits">Limits</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#in-plain-words">In plain words</a><a href="#the-limits">The limits</a><a href="#what-the-seller-learns">What the seller learns</a><a href="#how-it-works">How it works</a><a href="#why-a-code-cannot-be-linked-to-its-claim">Why a code cannot be linked to its claim</a><a href="#paid-questions-preview">Paid questions (preview)</a><a href="#limits">Limits</a></nav></details>
+<article class="doc">
+<h1 id="rewards-for-your-signal">Rewards for your signal</h1>
+<p><strong>Preview.</strong> A proof of concept on simulated sellers and a simulated board. No money moves. The cryptography has not had an outside review. Do not rely on it.</p>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Today, advertisers pay platforms to learn what you want, and you are tracked so that they can guess it. Here the direction is reversed: an inverted economy, where you say what you want yourself and are rewarded for the signal. When you switch on a wish ("an office chair in Oakland, up to a budget"), a seller who sells that may reward you for telling the market you want it. The reward is a discount at that seller's own checkout.</p>
+<ul>
+<li><strong>What you do.</strong> Nothing, by default. When a wish is switched on and a seller offers a reward for it, Shrugbit claims it for you and keeps the code on your computer. The Market page lists your codes. You press "Copy code" and paste it at the seller's checkout. A switch on the same page turns the automatic claiming off; each offer then has a "Claim reward" button instead.</li>
+<li><strong>Why a discount, not cash.</strong> Shrugbit moves information, never money. A discount is the seller's own price cut, applied by the seller on the seller's own site. Shrugbit holds no balance, takes no fee, pays nothing out and sees no payment. A code cannot be cashed out; it lowers a price at the one seller who issued it. This describes the design; it is not legal or tax advice.</li>
+</ul>
+<h2 id="the-limits">The limits</h2>
+<ul>
+<li>One reward per signal. A verified person sends only a few signals a week, so at most that many rewards.</li>
+<li>Signals come from verified people, one registration per person, checked by an issuer. Each signal is signed with a ring signature, as one of many registered people, so the board can check that a verified person sent it without learning which one. Today's issuer is simulated, so this holds only once a real issuer signs.</li>
+<li>Each seller sets how many rewards it gives in all. When they are gone, they are gone.</li>
+<li>Each code works once, at the seller that issued it, until its date.</li>
+</ul>
+<h2 id="what-the-seller-learns">What the seller learns</h2>
+<ul>
+<li><strong>Posting the reward:</strong> nothing about you.</li>
+<li><strong>Your claim</strong> (sent to the board you already use): that one signal in a cell it pays for claimed the reward, and a masked number to sign. It cannot learn who you are, your words, details or exact budget, or the code it is signing.</li>
+<li><strong>Your code at its checkout:</strong> that the code is real, unused and its own, and what you buy, as at any checkout. It cannot learn which claim, signal or week's wish the code came from.</li>
+</ul>
+<p>A claim goes only to the board your wish already uses. Every claim, accepted or refused, is written to the log of what left your computer, and so is the first time you copy a code.</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li>A seller attaches a reward to an offer: whole dollars off, or a whole percentage off with a cap, an end date, the cells it pays for, and a cap on how many (<code>src/demand/board.ts</code>).</li>
+<li>Each set of terms gets its own signing key. A signer that signs a masked value cannot read what it signs, so the key must fix the value.</li>
+<li>Your Shrugbit picks a fresh random serial, masks the code's message and sends the masked number with the signal's claim secret. The board checks the reward exists, has not ended, that the secret matches a signal from a person on this board that has not claimed anything, and that the seller's cap is not reached. It signs the masked number. Your Shrugbit removes the mask, checks the signature and keeps the code (the signature code in <code>src/demand/</code>).</li>
+<li>The claim is saved before it is sent. If no answer comes, the same claim is sent again and the board answers with the same signature.</li>
+<li>The code carries the seller's name, the terms, the serial and the signature. It carries nothing about the claim or the signal.</li>
+<li>At checkout (<code>src/demand/checkout.ts</code>), the seller reads the code, refuses another seller's code, finds its key from the terms the code states, checks the signature, the date and its spent list, marks the serial spent and takes the discount off its own order.</li>
+<li>Automatic claiming (<code>src/demand/holder.ts</code>) runs when a wish is switched on and then at random times, one claim at a time, only if your switch is on. Which reward is claimed rests only on what is public. A reward few people could claim is not claimed automatically.</li>
+</ul>
+<h2 id="why-a-code-cannot-be-linked-to-its-claim">Why a code cannot be linked to its claim</h2>
+<p>The signer sees a masked value and returns a signature on it. The code carries the unmasked signature. For any claim and any code under the same key, some masking factor fits equally well, so the signer's records do not say which claim produced which code.</p>
+<h2 id="paid-questions-preview">Paid questions (preview)</h2>
+<p>A separate setting, off by default, lets your Shrugbit keep a local count of simulated credits that askers say they would give you for each yes-or-no question. Nothing is paid or settled, and Shrugbit holds no balance.</p>
+<p>With the setting off, a price an asker sends is ignored. A price a connected app gives as <code>price_credits</code> is not stored, while a price inside a signed request, a website's or one a connected app passes on, stays in the stored request (it is part of what was signed) and nothing is done with it: no receipt, no count, and no ledger file or key is made. A website's signed price that is not a whole number in the allowed range is refused, on or off.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>Proof of concept.</strong> Textbook full-domain-hash masked (oblivious) signatures. A real launch should use a standard scheme with test vectors and a second implementation.</li>
+<li><strong>Timing.</strong> A seller that sees a claim at one moment and a code used soon after, with few claims in between, can guess they belong together. A real launch would also send claims through a relay at random times.</li>
+<li><strong>Small cells.</strong> A reward claimed by one person gives that person no cover at the checkout. Codes are safest once many people hold the same reward.</li>
+<li><strong>A seller colluding with the board.</strong> In this preview they are one party. Together they know which signal made each claim.</li>
+<li><strong>Key tagging.</strong> A board that showed each person a different key for the same reward could tell codes apart. Your Shrugbit uses only the key the board lists publicly and refuses weak keys, but it does not yet compare keys with other people.</li>
+<li><strong>Network address.</strong> The board sees the address a claim comes from.</li>
+<li><strong>One claim per signal reveals a choice.</strong> The board learns which seller's reward a signal took.</li>
+<li><strong>Codes are bearer codes.</strong> Anyone holding a code can use it once. Codes are kept in the vault's demand file, sealed when the vault is encrypted, and shown whole only on "Copy code".</li>
+</ul>
+<p>For the zero-knowledge proofs a seller can ask for, see <a href="../for-shops/">For shops</a>. For the limits of every preview, see <a href="../limits/">Limits</a>.</p>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/REWARDS.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../phone/"><small>Previous</small><b>Phone</b></a><a class="next" href="../limits/"><small>Next</small><b>Limits</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

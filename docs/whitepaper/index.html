@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Shrugbit: your AI should know you. You decide how much. | Shrugbit documents</title>
+<meta name="description" content="The idea and the design.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/whitepaper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shrugbit: your AI should know you. You decide how much. | Shrugbit documents">
+<meta property="og:description" content="The idea and the design.">
+<meta property="og:url" content="https://shrugbit.com/docs/whitepaper/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Product</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/WHITEPAPER.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#abstract">Abstract</a><a href="#1-the-problem-everything-or-nothing">1. The problem: everything or nothing</a><a href="#2-why-it-matters-now">2. Why it matters now</a><a href="#3-the-idea-share-by-the-sentence">3. The idea: share by the sentence</a><a href="#4-five-parts">4. Five parts</a><a href="#5-what-has-been-shown">5. What has been shown</a><a href="#6-limits">6. Limits</a><a href="#7-where-it-goes-next">7. Where it goes next</a><a href="#8-in-closing">8. In closing</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#abstract">Abstract</a><a href="#1-the-problem-everything-or-nothing">1. The problem: everything or nothing</a><a href="#2-why-it-matters-now">2. Why it matters now</a><a href="#3-the-idea-share-by-the-sentence">3. The idea: share by the sentence</a><a href="#4-five-parts">4. Five parts</a><a href="#5-what-has-been-shown">5. What has been shown</a><a href="#6-limits">6. Limits</a><a href="#7-where-it-goes-next">7. Where it goes next</a><a href="#8-in-closing">8. In closing</a></nav></details>
+<article class="doc">
+<h1 id="shrugbit-your-ai-should-know-you-you-decide-how-much">Shrugbit: your AI should know you. You decide how much.</h1>
+<p>Bharath Srivats</p>
+<h2 id="abstract">Abstract</h2>
+<p>An AI assistant is only as useful as what it knows about you. Today the ways to hand that over come down to two outcomes: tell every app everything and hope, or stay private and get generic answers. Shrugbit offers a third: share by the sentence. It is a vault on your own Mac that gives each AI app only the sentences you opened for it, and answers everything else with one plain refusal, the shrug. Three parts work today: the vault and its gate, the Iron Chest for values that must never leave, and Guard for the tools your AI already uses. Two more are previews on simulated parties: zero-knowledge proofs, which answer a yes-or-no question without revealing the fact behind it, and a private market that turns the advertising economy around, rewarding people for signalling what they want, with no money moving. Shrugbit is alpha software for the Mac, tested by the project on simulated people, with no outside security audit. This paper states its limits as plainly as its promise; the <a href="../spec/">specification</a> carries every exact figure.</p>
+<h2 id="1-the-problem-everything-or-nothing">1. The problem: everything or nothing</h2>
+<p>Your schedule, your family, your preferences and your constraints are what turn a generic assistant into a useful one. Today there are three ways to hand that context over, and none is good.</p>
+<ul>
+<li><strong>Repeat yourself.</strong> Every app starts from zero.</li>
+<li><strong>Let each app remember.</strong> Each provider keeps what it learns on its own servers, on its own terms, mixed across purposes you never chose.</li>
+<li><strong>Paste a profile.</strong> All or nothing. The coding assistant gets your diagnosis along with your editor settings.</li>
+</ul>
+<p>What is missing is less a memory than a gatekeeper: your facts kept once, under your control, each app given only what its purpose justifies, and every read on the record.</p>
+<h2 id="2-why-it-matters-now">2. Why it matters now</h2>
+<p>AI apps are moving from answering questions to acting for you. They remember across conversations, and they reach into mail, files and calendars through tools. The more an assistant knows and can do, the more it is worth to you, and the more a mistake costs.</p>
+<p>Three things make the gatekeeper hard to build, and each shaped the design.</p>
+<ul>
+<li><strong>Personal writing follows no form.</strong> "The orange bottle goes in the carry-on" is a health fact without a health word.</li>
+<li><strong>The readers are AI models.</strong> They can be steered by text hidden in the very notes they read.</li>
+<li><strong>A refusal is an answer.</strong> A gate that refuses only some questions leaks, because an app that can guess can confirm.</li>
+</ul>
+<h2 id="3-the-idea-share-by-the-sentence">3. The idea: share by the sentence</h2>
+<p><strong>The sentence is the unit.</strong> A note that mixes a work plan and a diagnosis is not one thing. Sorting by the sentence lets a coding app have the plan and, when the sorting is right, nothing of the diagnosis.</p>
+<p><strong>One rule decides.</strong> Every sentence is sorted on your Mac into areas of life, such as work, family, health and money, and into tags in your own words. An app receives a sentence only if you opened every area and tag that sentence touches. There is no majority vote and no averaging.</p>
+<p><strong>Connecting an app is like pairing a device.</strong> You approve each app once and choose what it may read. Its key is limited in scope, expires, and can be revoked at any time. Every read is written to a tamper-evident log, and one button pauses every app.</p>
+<p><strong>Everything else gets the shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></strong> A refusal is built to read the same whether the app's guess was right or wrong, so a refusal confirms nothing. The AI you already use still writes its own answers; Shrugbit decides only what it may read.</p>
+<p>Four promises sit under all of it.</p>
+<ul>
+<li>Nothing leaves your Mac without your grant.</li>
+<li>When a check cannot run, Shrugbit refuses. A missing setting never means share.</li>
+<li>Software may only make a sentence stricter. Only you loosen.</li>
+<li>A small AI model is never the privacy decision. Fixed rules check before and after it.</li>
+</ul>
+<p><strong>When unsure, it asks.</strong> The rule is exact; the sorting beneath it is a judgement, and a judgement can be wrong. So Shrugbit holds back what it is unsure of and offers it to you as a one-tap card. In a fresh install, nothing is filed under an everyday tag until you tap. Automatic filing is a switch you can turn on; it files only the lines its checks are sure about.</p>
+<p><strong>The caretaker is meant to make your tap a confirmation (experimental).</strong> A model on your Mac, or a larger model on a server you host privately, or your own agent, suggests a tag for a waiting line. A note marked private never goes to a server or to an agent, and filing a line still takes your tap. Whether it shortens the asking has not been measured: see <a href="../caretaker/">The caretaker</a>.</p>
+<h2 id="4-five-parts">4. Five parts</h2>
+<p>Three work today and are the core of the product. Two are previews that run only against simulated parties; they show where the same idea leads, and nothing in the core depends on them.</p>
+<div class="tablebox" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><td><strong>Vault and gate</strong></td><td>An app reads only the sentences you opened for it</td><td>Works today</td></tr>
+<tr><td><strong>Iron Chest</strong></td><td>Values that must never leave, held back in the forms it recognises</td><td>Works today</td></tr>
+<tr><td><strong>Guard</strong></td><td>A send to a new address waits for your yes</td><td>Works today</td></tr>
+<tr><td><strong>Zero-knowledge proofs</strong></td><td>A yes or no instead of the fact</td><td>Preview, simulated issuers</td></tr>
+<tr><td><strong>Private market</strong></td><td>Signal a wish; a seller may reward it with a discount</td><td>Preview, simulated board and sellers</td></tr>
+</tbody></table></div>
+<p><strong>Vault and gate.</strong> The heart of the product: your notes, sorted on your Mac, behind the one rule above. No account, no telemetry, no cloud service run by this project.</p>
+<p><strong>Iron Chest.</strong> Some values should not leave at any price: a passport number, an alarm code, a safe word. The Iron Chest holds them back from every app, model and export, in many spellings and encodings. It matches values, not meaning, so a reworded secret is a different sentence and can pass.</p>
+<p><strong>Guard.</strong> AI apps also read mail, files and drives through tools. Guard stands between an app and those tools and applies the same protection in both directions. Its decisive rule does not depend on recognising an attack: a send to a destination you never approved waits for your yes. Guard does not stop an AI from following an instruction it reads. It stops what matters most from leaving through a tool.</p>
+<p><strong>Zero-knowledge proofs (preview).</strong> Much of what a business needs from you is a yes or a no, not the fact itself. Is this customer over a certain age? Is the budget above a threshold? Does the customer live in a region we serve? A zero-knowledge proof answers exactly that question and nothing more: the shop receives mathematical evidence that the answer is yes, and a pseudonym only that shop sees, never the birth date or the balance. Each shop sees a different pseudonym, so two shops cannot match you by it. Each fact has a limited budget of questions, shared by everyone who asks, so that an asker cannot narrow a value by asking again and again. A yes still tells the asker something, and that is stated, not hidden. Its labels: it is a preview, the issuers who vouch for a fact are simulated, and the cryptography is written for this project from published methods and has not been audited by an outside party.</p>
+<p><strong>Private market (preview).</strong> A wish is something you want, in your own words: an office chair, in your city, up to a budget. When you switch a wish on, only a coarse signal leaves your Mac: a category, a city, a price band and the week. Not your words, your exact budget or who you are. The signal is signed as coming from one of a crowd of registered people without saying which one, and nothing is sent when the crowd is too small. Sellers answer with offers, and your Mac judges those offers against your private details, so the board never learns which offer fitted. Nothing leaves until you switch a wish on.</p>
+<p><strong>The inverted economy (preview, part of the private market).</strong> Today, advertisers pay platforms to learn what you want, and you are tracked so that they can guess. Here the direction is reversed: you say what you want, on your terms, and you are the one rewarded for saying it. A seller who wants that customer may attach a reward to the signal: its own discount code, used at its own checkout, and the code carries nothing about the wish it came from. Shrugbit moves information, never money. It holds no balance and takes no fee, and nobody is paid. Its labels: the board and the sellers are simulated, no money moves, the cryptography has not been audited by an outside party, the board sees your network address, and the anonymity should not be relied on yet. More is in <a href="../rewards/">Rewards</a>.</p>
+<h2 id="5-what-has-been-shown">5. What has been shown</h2>
+<p>Every figure in this section comes from one run of an earlier build on one simulated person, made by the project on one Mac, with automatic filing on; a fresh install has it off. The design had not been tuned on that person, and the bars were set before the run. The figures are rounded here. The exact figures, with their counts and definitions, are in the <a href="../spec/#measured-results">specification</a> and in <a href="../results/">Results</a>.</p>
+<div class="tablebox" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">In that one run, on one simulated person</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Lines about health, money, identity or beliefs that reached an everyday app</td><td>0</td></tr>
+<tr><td>Private lines that reached another subject's locked app</td><td>0</td></tr>
+<tr><td>The suggestion card named the right tag</td><td>about 86%</td></tr>
+<tr><td>The right tag was one tap away, as shown on screen</td><td>about 93%</td></tr>
+<tr><td>Lines with one tag filed with no tap, on day one</td><td>30.3% (63 of 208)</td></tr>
+</tbody></table></div>
+<p>Three things belong beside those figures.</p>
+<ul>
+<li><strong>Wrong filings, and a missed bar.</strong> About 1.6% of everything in scope was filed wrongly, inside the 2% bar. Counted only among the lines Shrugbit filed by itself, the wrong share was about 7%. The statistical upper bound on the first rate, at 95% confidence, came to 3.7% against a bar of 3%. That bar was missed.</li>
+<li><strong>The zeros were seen once.</strong> The three runs before this one, each on an earlier build and another simulated person, each found a leak, and each was followed by a change. One clean run after three that were not is thin evidence, and a count of zero means none were found by that run.</li>
+<li><strong>It still asks.</strong> About 70% of lines with one tag waited for a tap in that run. Caution has a price, and the price is asking. The caretaker does not change that today.</li>
+</ul>
+<p>The matching refusal, the Iron Chest and Guard are checked by the project's own tests, which ship with the source. This paper gives no figure for them.</p>
+<h2 id="6-limits">6. Limits</h2>
+<ul>
+<li><strong>Alpha, for the Mac, no outside security audit.</strong> Every test and review so far is the project's own, on simulated people. Nobody outside the project has audited the code, the cryptography or the results. It is built and tested for English.</li>
+<li><strong>The rule is exact; the sorting is not.</strong> A sentence that is sorted wrongly goes where its wrong label allows. A short line near a private one can still be shared: a line that carries on from a private sentence, but sits before it, far below it or reads like a topic of its own, can be filed as everyday.</li>
+<li><strong>The 3% bound was missed.</strong> One simulated person is too few to show that the true wrong rate is under 3%.</li>
+<li><strong>The figures are from an earlier build, on a first day.</strong> Some sorting rules have changed since and the run was not repeated. Settled use, and a fresh install, were not measured.</li>
+<li><strong>What you open is open.</strong> Once a sentence reaches an app, that app has it. Shrugbit cannot call it back.</li>
+<li><strong>A refusal hides what, and sometimes not whether.</strong> A note's title and, for some notes, its line breaks can show that something was held back, though not what.</li>
+<li><strong>The Iron Chest and Guard recognise forms, not intent.</strong> A description of a secret can pass the chest. A plainly worded instruction can pass Guard.</li>
+<li><strong>Your Mac is the boundary.</strong> Encryption is a switch you turn on. Malware running as you, while the vault is open, can read what Shrugbit can read.</li>
+<li><strong>The previews are previews.</strong> For the zero-knowledge proofs and the private market, issuers, boards and sellers are simulated, no money moves, the cryptography has not been audited by an outside party, and the board sees your network address. Do not rely on them.</li>
+</ul>
+<p>The full list is in <a href="../limits/">Limits</a>. Read it before relying on Shrugbit.</p>
+<h2 id="7-where-it-goes-next">7. Where it goes next</h2>
+<ul>
+<li><strong>Fewer taps.</strong> Most lines still wait for a tap with the small models an ordinary Mac can run. The experiment is the caretaker: a much larger model that you host privately suggests, and your own answers decide how much it may do for you. That a larger model suggests better is a hypothesis, not a result.</li>
+<li><strong>More evidence.</strong> Several simulated people the design was not tuned on, run once each on the current build, to report a range across people. Settled use and a fresh install, each measured the same way.</li>
+<li><strong>Outside review</strong> of the code, the cryptography and the results.</li>
+<li><strong>Previews into practice.</strong> The zero-knowledge proofs and the private market stay previews until real issuers, boards and sellers exist and the cryptography has been audited by an outside party.</li>
+</ul>
+<h2 id="8-in-closing">8. In closing</h2>
+<p>Shrugbit treats what AI knows about you as a question of who may read which sentence. The rule is simple and exact. The sorting beneath it is cautious by design: it holds back what it is unsure of, and asks. On the one simulated person measured, nothing protected reached an everyday app, the wrong rate met its bar and its upper bound did not, and most lines still waited for a tap. That is the alpha: a working gate, a clear rule, stated limits, and an open question about how much of the asking a larger private model can take over.</p>
+<p>The rules, the mechanisms and every exact figure are in the <a href="../spec/">specification</a>. The threat model is in <a href="../security/">Security</a>, the measurements in <a href="../results/">Results</a>, and the full list of limits in <a href="../limits/">Limits</a>.</p>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/WHITEPAPER.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../faq/"><small>Previous</small><b>Hard questions</b></a><a class="next" href="../caretaker/"><small>Next</small><b>The caretaker</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

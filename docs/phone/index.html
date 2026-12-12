@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Phone access | Shrugbit documents</title>
+<meta name="description" content="Phone access, and what the internet can reach.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/phone/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Phone access | Shrugbit documents">
+<meta property="og:description" content="Phone access, and what the internet can reach.">
+<meta property="og:url" content="https://shrugbit.com/docs/phone/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Product</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/PHONE.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-you-do">What you do</a><a href="#face-id-instead-of-the-passphrase-experimental">Face ID instead of the passphrase (experimental)</a><a href="#what-the-internet-can-reach">What the internet can reach</a><a href="#controls">Controls</a><a href="#limits">Limits</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#what-you-do">What you do</a><a href="#face-id-instead-of-the-passphrase-experimental">Face ID instead of the passphrase (experimental)</a><a href="#what-the-internet-can-reach">What the internet can reach</a><a href="#controls">Controls</a><a href="#limits">Limits</a></nav></details>
+<article class="doc">
+<h1 id="phone-access">Phone access</h1>
+<p>Experimental. The Claude app and ChatGPT on a phone connect from their own servers, so they cannot reach a Shrugbit that listens only on your Mac. Phone access opens one narrow door to your Mac through Tailscale Funnel, for a set time. The phone is a remote for the Mac: the Mac must be on. You need Tailscale installed and signed in on the Mac; Shrugbit never installs it for you.</p>
+<h2 id="what-you-do">What you do</h2>
+<ul>
+<li>On the Mac, open Shrugbit, Phone. Type the vault passphrase, choose how long phone access stays on (one hour unless you pick another, up to "Until I stop it") and press <strong>Turn on phone access</strong>. Or from Terminal: <code>~/Shrugbit/bin/shrugbit phone start</code>.</li>
+<li>Shrugbit checks that Tailscale is installed and signed in, that the address does not carry your Mac's or account's name, that nothing else is shared on the internet port, that Funnel shares only Shrugbit's phone door, and that a request through the public address works. Only then does the page say <strong>Ready</strong> and show the connector address with a Copy button and the time access will end.</li>
+<li>Press <strong>Allow a new connection</strong>. For fifteen minutes, one new app may connect. The Mac shows an eight-digit pairing code. It is shown only on the Mac.</li>
+<li>In the AI app, add the connector address (Claude: Settings, Connectors, Add custom connector; ChatGPT: Settings, Apps and Connectors, Advanced settings, Developer mode, then Create, paste the address and choose OAuth). A page from your own Shrugbit opens. Choose what the app may read, type the pairing code, type the vault passphrase (or use Face ID if you set it up), and press <strong>Allow</strong>. The window closes at once.</li>
+<li>Each app registers on its own. If an app says it could not register, the window had closed: press <strong>Allow a new connection</strong> again.</li>
+<li>Phone access turns itself off at the time you chose. You can extend it or stop it from the Phone page, or with <code>~/Shrugbit/bin/shrugbit phone extend</code> and <code>~/Shrugbit/bin/shrugbit phone stop</code>.</li>
+</ul>
+<h2 id="face-id-instead-of-the-passphrase-experimental">Face ID instead of the passphrase (experimental)</h2>
+<p>On the Phone page, add Face ID for a phone: prove it is you, then open the setup address on that phone, type the setup code and look at the phone. After that the approval page has <strong>Approve with Face ID</strong>. The passphrase still works and is the fallback.</p>
+<p>An app connected through phone access can also ask to see more. With the experimental ask-approval switch on, it is handed a single-use link that opens a page on your phone where Face ID approves that one ask. Locked areas, secrets and the Iron Chest cannot be granted this way. While the switch is off, those addresses answer 404.</p>
+<h2 id="what-the-internet-can-reach">What the internet can reach</h2>
+<p>A second listener, on this computer only, that Tailscale forwards to. TLS ends on the Mac, so Tailscale's relays carry only ciphertext. The listener answers exactly these addresses.</p>
+<div class="tablebox" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Address</th><th scope="col">Method</th><th scope="col">When it answers</th></tr></thead><tbody>
+<tr><td><code>/.well-known/oauth-protected-resource</code>, <code>/.well-known/oauth-protected-resource/mcp</code></td><td>GET</td><td>Always. Says where to sign in.</td></tr>
+<tr><td><code>/.well-known/oauth-authorization-server</code></td><td>GET</td><td>Always. Says how to sign in.</td></tr>
+<tr><td><code>/oauth/register</code></td><td>POST</td><td>Only within 15 minutes of "Allow a new connection".</td></tr>
+<tr><td><code>/oauth/authorize</code></td><td>GET</td><td>Only within the 15 minutes, for a registered app. The page names none of your other connections.</td></tr>
+<tr><td><code>/oauth/authorize/decide</code></td><td>POST</td><td>Only within the 15 minutes, from that page's own origin, with the vault passphrase or a Face ID answer.</td></tr>
+<tr><td><code>/oauth/faceid/enroll</code></td><td>GET</td><td>The same page to anyone, whether or not a setup waits, with no phone name.</td></tr>
+<tr><td><code>/oauth/faceid/enroll/begin</code>, <code>/oauth/faceid/enroll/finish</code></td><td>POST</td><td>Only while a setup code shown on the Mac is waiting (5 minutes), from that page's own origin, with that code.</td></tr>
+<tr><td><code>/oauth/faceid/begin</code></td><td>POST</td><td>Only within the 15 minutes, from that page's own origin, for a registered request.</td></tr>
+<tr><td><code>/oauth/ask</code> (page), <code>/oauth/ask/begin</code>, <code>/oauth/ask/decide</code></td><td>GET, POST</td><td>Only with a live ask link: the experimental switch on, made for one ask, good once, for 10 minutes.</td></tr>
+<tr><td><code>/oauth/token</code>, <code>/oauth/revoke</code></td><td>POST</td><td>Always. Approved apps renew their tokens.</td></tr>
+<tr><td><code>/mcp</code></td><td>any</td><td>Only with an OAuth token issued for this address.</td></tr>
+</tbody></table></div>
+<p>Everything else answers 404 with an empty body: every page of the app, every <code>/api</code> call, the setup pages, the browser-key <code>/open</code> link (even with the right key), static files, and lookalikes (<code>/mcp/</code>, <code>/MCP</code>, <code>/mcpx</code>, <code>/.well-known/openid-configuration</code>, <code>..</code> tricks).</p>
+<p>The listener (<code>src/phone/public-entry.ts</code>) is not the app with a filter in front: it knows only the addresses above and, for a connection made as several lanes, each lane's own address and sign-in document, every one named exactly in its <code>PUBLIC_ROUTES</code> list (32 in all, counting the lane addresses).</p>
+<h3 id="what-a-stranger-who-finds-the-address-can-and-cannot-do">What a stranger who finds the address can and cannot do</h3>
+<ul>
+<li><strong>Registering leaves nothing behind.</strong> <code>/oauth/register</code> stores nothing: the app gets a client id signed with that window's key, which stops working when the window ends. An app is saved only when you approve it with the pairing code and the passphrase or Face ID. A stranger's registrations use up no count.</li>
+<li><strong>Face ID gives nothing away.</strong> The approval page is the same whether or not a phone has Face ID: the button is on the page even when no phone has been added (it then fails, and the passphrase still works). <code>/oauth/faceid/begin</code> gives the same answer whether or not a phone has Face ID, and never names a phone's passkey. It stores nothing, because the challenge is signed, not kept.</li>
+<li><strong>Setting up Face ID needs the code on the Mac.</strong> A wrong code and no waiting setup get the same refusal. The one exception: the fifth wrong code while a setup waits cancels that setup and says so. A phone's name comes back only after the right code.</li>
+<li><strong>A dead ask link looks like nothing.</strong> A link that does not work, or a request without one, answers 404 with an empty body whether the switch is on or off. A POST from another origin is refused before its body is read, and a body is waited for at most 5 seconds.</li>
+<li><strong>One thing does show.</strong> When the vault is locked it answers 503 on the listed addresses, so a visitor can tell the vault is locked.</li>
+<li><strong>Known limit: delay.</strong> At most 600 registration requests a minute and at most 600 Face ID begins a minute are let through for the door as a whole. Someone who keeps more than ten a second arriving can delay your app's registration or Face ID while they keep it up. It clears a minute after they stop, and the passphrase still works throughout.</li>
+</ul>
+<h2 id="controls">Controls</h2>
+<ul>
+<li>New connections only while you allow them, through a window closed by one approval, a lock or Stop.</li>
+<li>A pairing code first. It is checked before the passphrase. After ten wrong codes the window stays open but takes one try at a time at a slow pace, so a stranger who found the address cannot shut the window or guess the code in practice.</li>
+<li>Registered apps only. The door fetches no address an app names, so a stranger cannot make your Mac fetch a page of their choosing.</li>
+<li>Only OAuth keys issued for this address reach <code>/mcp</code>. A key made for an app on the Mac is refused from the internet.</li>
+<li>The passphrase is checked without unlocking the vault, so a phone cannot undo "Pause all apps and lock".</li>
+<li>A strong passphrase is required to turn phone access on.</li>
+<li>The address must not name you. Certificates are published in public logs, so Shrugbit refuses an address that carries your Mac's or account's name.</li>
+<li>Phone access is ready only after a check through the public address.</li>
+<li>Pages served to the internet carry no app navigation, no status line and no workspace name.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The Mac must be on and awake. An option keeps it awake while phone access is on.</li>
+<li>A VPN or DNS filter on the Mac can stop Shrugbit from reaching its own public address. Turn it off while you turn phone access on.</li>
+<li>Not covered by the project's checks: ChatGPT through phone access, a second phone, and approving an app's request for more areas with Face ID on a real phone.</li>
+<li>For reading while the Mac is off, see standby in the <a href="../spec/">specification</a>. For everything else Shrugbit does not do, see <a href="../limits/">Limits</a>.</li>
+</ul>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/PHONE.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../caretaker/"><small>Previous</small><b>The caretaker</b></a><a class="next" href="../rewards/"><small>Next</small><b>Rewards</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

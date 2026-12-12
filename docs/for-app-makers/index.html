@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>For AI app makers | Shrugbit documents</title>
+<meta name="description" content="The MCP tools and how to connect.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/for-app-makers/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="For AI app makers | Shrugbit documents">
+<meta property="og:description" content="The MCP tools and how to connect.">
+<meta property="og:url" content="https://shrugbit.com/docs/for-app-makers/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Developers and shops</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/FOR-APP-MAKERS.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-you-get">What you get</a><a href="#the-tools">The tools</a><a href="#connect">Connect</a><a href="#when-you-want-more">When you want more</a><a href="#when-a-yes-or-no-is-enough">When a yes or no is enough</a><a href="#when-the-mac-is-off">When the Mac is off</a><a href="#what-you-will-not-get">What you will not get</a><a href="#keep-it-current">Keep it current</a><a href="#licence">Licence</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#what-you-get">What you get</a><a href="#the-tools">The tools</a><a href="#connect">Connect</a><a href="#when-you-want-more">When you want more</a><a href="#when-a-yes-or-no-is-enough">When a yes or no is enough</a><a href="#when-the-mac-is-off">When the Mac is off</a><a href="#what-you-will-not-get">What you will not get</a><a href="#keep-it-current">Keep it current</a><a href="#licence">Licence</a></nav></details>
+<article class="doc">
+<h1 id="for-ai-app-makers">For AI app makers</h1>
+<p><strong>Your app can know its user from the first message, without holding their life.</strong></p>
+<p>A person who uses Shrugbit has written down who they are, had it sorted on their own computer, and decided what an app like yours may read. Your app connects over MCP with a key or OAuth. It reads what the person allowed, and nothing else.</p>
+<p>Status: alpha, for the Mac. No outside security audit. Tested by the project, on simulated people. The zero-knowledge proofs are a preview with simulated issuers, and their cryptography has not had an outside review.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li>Context on day one. <code>get_context</code> returns one document: the profile files the person approved, then the sentences your connection may read, within a budget.</li>
+<li>A clear contract. <code>get_offer</code> says what you may read, from which areas and tags, until when, and on what terms, with a hash you can keep.</li>
+<li>A way to ask for more that the person answers on their own screen.</li>
+<li>A yes or no when that is enough, as a zero-knowledge proof, never the value.</li>
+<li>Less to protect. Iron Chest values and locked areas are held back from you, in the forms Shrugbit recognises, so they are not yours to lose.</li>
+</ul>
+<h2 id="the-tools">The tools</h2>
+<p>The endpoint is <code>/mcp</code> on the person's Mac (<code>http://127.0.0.1:3457/mcp</code> by default) with a key per connection, or on their phone address or server through OAuth. Which tools you are offered depends on your grant. The definitions are in <code>src/connect/mcp.ts</code>.</p>
+<ul>
+<li><code>get_offer</code>: always.</li>
+<li><code>get_context</code>, <code>search</code>, <code>fetch</code>: when the connection reads notes. <code>search</code> finds shared notes and profile files and returns ids for <code>fetch</code>. An empty query lists what is shared, a page at a time.</li>
+<li><code>get_slice</code>, <code>update_slice</code>, <code>append_slice</code>: when the grant allows a notebook of your own. One markdown notebook about the person, up to 16 KB, versioned and visible to them. Pass <code>base_version</code> from <code>get_slice</code> to <code>update_slice</code>, so a stale write fails instead of erasing newer text.</li>
+<li><code>request_access</code>: when the person left the door open for you.</li>
+<li><code>request_proof</code>, <code>get_proof</code>: yes-or-no questions answered with proofs. Preview. Each waits for the person's yes.</li>
+<li><code>propose_memory</code>: when the grant allows suggestions. Nothing is saved until the person approves it.</li>
+<li><code>ask</code>: only when the person has switched on-device answers on, which is off by default. A short answer written by a small model on their Mac from what you may read.</li>
+</ul>
+<p>Anything the grant does not cover is withheld, and the reply does not depend on what it holds. Responses carry no counts of what was held back.</p>
+<h2 id="connect">Connect</h2>
+<ul>
+<li>On the person's Mac: they pick a starting point on the Apps page and connect. Cursor and Claude Desktop connect with one command or link. Any other MCP client takes the endpoint and a bearer key shown once.</li>
+<li>Through OAuth, from your own servers: discovery metadata, dynamic client registration, authorization code with PKCE. The person confirms on their vault's own approval page with their passphrase. Over phone access a pairing code is needed too. See <a href="../phone/">Phone</a>.</li>
+<li>A research or survey app reads no note. It keeps the proof tools.</li>
+</ul>
+<h2 id="when-you-want-more">When you want more</h2>
+<p>Call <code>request_access</code> with the areas, a short reason and, optionally, a number of days. The person sees your reason, labelled as your words, and answers on their own screen.</p>
+<ul>
+<li>You are told the same thing whatever they answer. If they said yes, <code>get_offer</code> shows the new areas and when they end.</li>
+<li>One question waits at a time, and you cannot rewrite it. "Not now" quiets those areas for a while. "Never" closes the door for your connection.</li>
+<li>Identity, health, money and beliefs cannot be asked for. Ask a yes-or-no question instead.</li>
+<li>Do not raise it in your own conversation. A reason that reads like an instruction is shown to the person with a warning.</li>
+</ul>
+<h2 id="when-a-yes-or-no-is-enough">When a yes or no is enough</h2>
+<p>Call <code>request_proof</code> with a deal (adult, senior, region, funds, budget, sign-in) or your own statements. You receive a proof, never the value. See <a href="../for-shops/">For shops</a>.</p>
+<h2 id="when-the-mac-is-off">When the Mac is off</h2>
+<p>If the person turned on standby, they can add the standby server as a second, read-only connection. It answers <code>get_context</code>, <code>search</code> (by words) and <code>fetch</code> from a sealed copy of what your Mac connection may read, says when the copy was made, and refuses every tool that saves and <code>ask</code>. Experimental.</p>
+<h2 id="what-you-will-not-get">What you will not get</h2>
+<p>Passwords, keys, card numbers and the person's Iron Chest items, in the forms Shrugbit recognises, whatever you ask. A value written in a form it does not recognise can still reach you; the <a href="../limits/">limits</a> say which. Lines the person keeps private, or that wait for their answer. What you already read stays with you: Shrugbit cannot make you forget it, so the person's terms (no training, no resale, how long you keep it) bind you by agreement, recorded on your connection, not by code.</p>
+<h2 id="keep-it-current">Keep it current</h2>
+<ul>
+<li><code>propose_memory</code> suggests something worth remembering. The person approves it.</li>
+<li>A notebook of your own, above, for what you learn that only you and the person should see. Every write is a numbered version the person can read and undo.</li>
+<li>The person may point their own private agent at Shrugbit as a caretaker, which can only make things stricter or offer cards.</li>
+</ul>
+<h2 id="licence">Licence</h2>
+<p>Commercial use of Shrugbit needs a separate written licence: see <a href="https://github.com/bharathsrivats/shrugbit/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/bharathsrivats/shrugbit/blob/main/NOTICE">NOTICE</a>. The rules behind every tool are in the <a href="../spec/">specification</a>; what the gate protects, and what it does not, is in <a href="../security/">Security</a> and <a href="../limits/">Limits</a>.</p>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/FOR-APP-MAKERS.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../security-policy/"><small>Previous</small><b>Security policy</b></a><a class="next" href="../for-shops/"><small>Next</small><b>For shops</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

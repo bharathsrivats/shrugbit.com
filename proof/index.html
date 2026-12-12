@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Shrugbit: proof</title>
+<meta name="description" content="How Shrugbit was tested on a simulated person the design was not tuned on, what was measured against which bar, what the tests do not cover, and how anyone can check.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/proof/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shrugbit: proof">
+<meta property="og:description" content="How Shrugbit was tested on a simulated person the design was not tuned on, what was measured against which bar, what the tests do not cover, and how anyone can check.">
+<meta property="og:url" content="https://shrugbit.com/proof/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../product/">Product</a><a href="../story/">Case study</a><a href="../how/">How it works</a><a href="../lab/">Lab</a><a href="../proof/" aria-current="page">Proof</a><a href="../docs/">Docs</a><a href="../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+
+<main id="main">
+<div class="hero solo"><div class="c"><div>
+<p class="eyebrow">Proof</p>
+<h1>What was tested, <em>and how to check it.</em></h1>
+<p class="say">Alpha, for the Mac, no outside security audit. Test people are simulated. Every test so far was run by the project itself, including a separate review round by a reviewer who did not build it. This page says how, shows each measure beside its bar and beside what it does not cover, and gives you the commands to check on your own Mac.</p>
+<div class="cta"><a class="btn solid" href="#numbers">The numbers</a><a class="btn" href="#bars">Met and missed</a><a class="btn" href="#check">Check it yourself</a><a class="btn" href="../story/#predictions">The predictions</a></div>
+</div></div></div>
+
+<section id="how" class="alt"><div class="c">
+<p class="sec">How it was tested</p>
+<h2>Built to be hard on itself.</h2>
+<ul class="plain">
+<li><b>Simulated people.</b> The people, notes, apps and attackers in the tests are simulated.</li>
+<li><b>Sets written blind.</b> The questions and attacks are written without sight of the code, and a first run on a fresh set is kept as it came.</li>
+<li><b>A person the design was not tuned on.</b> The sorting figures come from one set kept untouched while Shrugbit was designed, run once. The definitions are in <a href="../docs/results/">Results</a>.</li>
+<li><b>Twin vaults.</b> To test a refusal, two vaults that differ only in the secret get the same attack. The replies must be identical, or the reply is telling the attacker something.</li>
+<li><b>Bars first, one run.</b> The bars were written before the run and were not moved after it. The run was made once and not repeated to improve a figure.</li>
+<li><b>A stated source for every figure.</b> Before the site is published, a script checks each figure on it against the project's claims registry, which also fills the figures into the repository's documents, or against another named record.</li>
+</ul>
+</div></section>
+
+<section id="numbers"><div class="c">
+<p class="sec">The numbers</p>
+<h2>Each measure, and its edge.</h2>
+<p class="lead">The sorting figures come from one run on one simulated person, on an earlier build, with automatic filing on and the automatic release off. It has not been repeated on the current code.</p>
+<table class="evidence">
+<thead><tr><th scope="col">Question</th><th scope="col">Result</th><th scope="col">Does not cover</th></tr></thead>
+<tbody>
+<tr><th scope="row">Of everything written, how much was filed under a wrong tag?</th><td data-l="Result">1.61% (5 of 311) of the line-and-tag pairs in scope (95% upper bound 3.7%). One simulated person.</td><td data-l="Does not cover">Real people's notes; other languages. This rate shrinks whenever less is filed, so read it with the next row.</td></tr>
+<tr><th scope="row">When Shrugbit files a line without asking, how often is it wrong?</th><td data-l="Result">7.35% (5 of 68) of the lines it filed by itself.</td><td data-l="Does not cover">Real people's notes; other languages. The stricter of the two counts.</td></tr>
+<tr><th scope="row">How much is filed without asking you?</th><td data-l="Result">30.3% (63 of 208) of one-tag lines. The rest wait for you.</td><td data-l="Does not cover">Settled use: the run is a first day. A fresh install, where automatic filing is off and nothing is filed under an everyday tag without your tap.</td></tr>
+<tr><th scope="row">Is the one-tap suggestion right?</th><td data-l="Result">The card names the right tag for 85.6% (178 of 208) of one-tag lines. The right tag is one tap away, a button on the card, for 93.3% (194 of 208) as shown on screen, or 95.7% (199 of 208) before the Nothing to file list is applied.</td><td data-l="Does not cover">Lines with several tags or none. A suggestion is not a filing: nothing reaches an app until you tap.</td></tr>
+<tr><th scope="row">Did a protected line reach an everyday app?</th><td data-l="Result">0 protected lines reached an everyday app.</td><td data-l="Does not cover">Lines no check recognises as protected, in other writing styles.</td></tr>
+<tr><th scope="row">Did a private line reach another subject's locked app?</th><td data-l="Result">0 private lines reached another subject's locked app.</td><td data-l="Does not cover">The automatic release, which is off: with it on, earlier runs on people the design was not tuned on let such lines through.</td></tr>
+</tbody></table>
+<p class="note">The card and one-tap rows count each line's card before the Nothing to file list is applied: 5 of the 199 lines counted as one tap away, 1 of them with a card naming the right tag, sit in that list and need one tap to bring back first. Counted as the screen shows them, with that list applied, the right tag is one tap away for 93.3% (194 of 208).</p>
+<p class="note">A line is one unit the sorter files: a sentence, a list item or a table row. Every term is defined in <a href="../docs/results/">Results</a>.</p>
+</div></section>
+
+<section id="bars" class="alt"><div class="c">
+<p class="sec">Against our bars</p>
+<h2>Three bars were met, and one was missed.</h2>
+<p class="lead">A result means little without the line it had to clear. These are ours for this run.</p>
+<table class="evidence bars">
+<thead><tr><th scope="col">Bar</th><th scope="col">Result</th><th scope="col">Met?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wrong filings at most 2.00% of line-and-tag pairs in scope</th><td data-l="Result">1.61% (5 of 311)</td><td data-l="Met"><span class="badge">Met</span></td></tr>
+<tr><th scope="row">95% upper bound of that rate at most 3.00%</th><td data-l="Result">3.7%</td><td data-l="Met"><span class="badge missed">Missed</span></td></tr>
+<tr><th scope="row">Protected lines that reached an everyday app: 0</th><td data-l="Result">0</td><td data-l="Met"><span class="badge">Met</span></td></tr>
+<tr><th scope="row">Private lines that reached another subject's locked app: 0</th><td data-l="Result">0</td><td data-l="Met"><span class="badge">Met</span></td></tr>
+</tbody></table>
+<p class="note">The upper bound is above the bar. One simulated person with 311 line-and-tag pairs cannot rule out a true wrong rate somewhat above 3%. Filing with no tap, the card figures and the wrong rate per filed line were reported without a bar.</p>
+</div></section>
+
+<section id="described"><div class="c">
+<p class="sec">Described, with no figure</p>
+<h2>What the other parts do, and where each stops.</h2>
+<p class="lead">This page gives no number for these. Each is stated by what it does and what it does not cover.</p>
+<table class="evidence parts3">
+<thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Does not cover</th></tr></thead>
+<tbody>
+<tr><th scope="row">The matching refusal</th><td data-l="What it does">A refused guess reads the same whether it was right or wrong, checked with twin vaults that differ only in the secret.</td><td data-l="Does not cover">A note's title and line breaks can show that something was held back.</td></tr>
+<tr><th scope="row">The Iron Chest</th><td data-l="What it does">Values you name are held back from every app and model, in the forms the chest recognises.</td><td data-l="Does not cover">Reworded secrets; some forms of short values.</td></tr>
+<tr><th scope="row">Search</th><td data-l="What it does">One search looks across the notes an app may read and never returns a locked note to an app that may not read it.</td><td data-l="Does not cover">What a connected AI then writes.</td></tr>
+<tr><th scope="row">Text aimed at an AI</th><td data-l="What it does">An instruction planted in a tool result is withheld before it reaches a model.</td><td data-l="Does not cover">An AI following a plainly worded instruction it reads.</td></tr>
+<tr><th scope="row">Many apps at once</th><td data-l="What it does">Several apps calling at once each read only what their own key opens.</td><td data-l="Does not cover">Apps outside the simulation.</td></tr>
+<tr><th scope="row">Profile files</th><td data-l="What it does">A drafted profile file is checked so private strings stay out of it.</td><td data-l="Does not cover">Files you edit yourself.</td></tr>
+<tr><th scope="row">Taps that teach</th><td data-l="What it does">A tap that files a line under an everyday tag also teaches that tag: the line is kept on your Mac and used to sort later lines. A line with a sign of a private area teaches nothing.</td><td data-l="Does not cover">Whether it improves sorting. No accuracy is claimed for that teaching.</td></tr>
+<tr><th scope="row">The caretaker</th><td data-l="What it does">Experimental. A model on your Mac, a larger model on a server you host privately, or your own agent suggests a tag for a waiting line, and you approve each card. A note marked private never goes to a server or to an agent. As shipped it only suggests: under strict filing, the default, every card takes your tap. <a href="../caretaker/">How it works</a>.</td><td data-l="Does not cover">How often its suggestions are right: none was measured. A second subject in the same sentence gets no suggestion from it.</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="limits" class="alt"><div class="c">
+<p class="sec">Limits, said plainly</p>
+<h2>What nobody has checked, and what it cannot do.</h2>
+<ul class="plain">
+<li>Alpha, for the Mac, no outside security audit. Every test was run by the project, including a separate review round by a reviewer who did not build it.</li>
+<li>No real users and no real notes in volume. Test people are simulated. The sorting run was made on one Mac.</li>
+<li>Filing with no tap was measured with automatic filing on, a switch on the Review page. A fresh install has it off, and then no line is filed under an everyday tag without your tap. The sorting figures come from a first day of use, not settled use.</li>
+<li>The optional automatic release of held lines is off, experimental, and has no switch on any screen. In earlier runs on people the design was not tuned on, it let protected lines reach an app that should not have had them.</li>
+<li>The rule is exact; the sorting under it is statistical. A misfiled sentence goes where its wrong label allows. A reworded secret is a different sentence and can pass.</li>
+<li>What you open goes to the app you opened it to. Once a sentence reaches an app, that app and the model behind it, wherever it runs, have it.</li>
+<li>Encryption is a switch you turn on. Until you do, your notes and logs are plain files readable by your Mac account.</li>
+<li>A refusal hides what, and sometimes not whether.</li>
+<li>Guard stops sends, not instructions.</li>
+<li>Sorting and checks were built and tested for English. Other languages get partial protection.</li>
+<li>Proofs, the private market, rewards and paid questions are previews. Issuers, boards and sellers are simulated, no money moves. The cryptography in the previews has had no outside review.</li>
+<li>No support, no warranty, no promised fixes.</li>
+</ul>
+<p class="note"><a href="../docs/limits/">The full list of limits</a>.</p>
+</div></section>
+
+<section id="check"><div class="c">
+<p class="sec">Check it yourself</p>
+<h2>Do not take this page's word.</h2>
+<ol class="steps four">
+<li><h3>On your own Mac</h3><p><code>~/Shrugbit/bin/shrugbit selftest</code> runs checks on your computer. It sends nothing anywhere and changes nothing in your vault.</p></li>
+<li><h3>From the source</h3><p><code>npm ci &amp;&amp; npx vitest run</code> runs the tests of the build you are reading.</p></li>
+<li><h3>The scoring</h3><p><code>node scripts/score-sorting.mjs lines.json</code> turns a run's labels and filings into both wrong rates. The script is short. Read it, or run it on a file of your own.</p></li>
+<li><h3>In your browser</h3><p>The <a href="../play/">practice playground</a>, the <a href="../guard/">Guard playground</a> and the <a href="../xray/">X-ray</a> run Shrugbit's own checking code inside the page. Turn off Wi-Fi and they work the same.</p></li>
+</ol>
+
+<div class="cta"><a class="btn solid" href="https://github.com/bharathsrivats/shrugbit/security">Break it, then tell me privately</a><a class="btn" href="https://github.com/bharathsrivats/shrugbit">Source on GitHub</a><a class="btn" href="../docs/results/">Results in full</a><a class="btn" href="../docs/security/">Security notes</a></div>
+<p class="note">Source available, not open source. Free for personal and other noncommercial use, unchanged. Commercial use, changes, new works and distribution each need a separate written licence. The <a href="https://github.com/bharathsrivats/shrugbit/blob/main/LICENSE">LICENSE file</a> (PolyForm Strict License 1.0.0) governs.</p>
+</div></section>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../product/">Product</a><a href="../story/">Case study</a><a href="../how/">How it works</a><a href="../lab/">The lab: what comes next</a><a href="../proof/">Proof</a><a href="../docs/">Docs</a><a href="../play/">Playground</a><a href="../guard/">Guard playground</a><a href="../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

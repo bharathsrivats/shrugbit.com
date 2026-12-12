@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Contributing | Shrugbit documents</title>
+<meta name="description" content="Reporting a bug and running the tests.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/contributing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Contributing | Shrugbit documents">
+<meta property="og:description" content="Reporting a bug and running the tests.">
+<meta property="og:url" content="https://shrugbit.com/docs/contributing/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Reference</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/CONTRIBUTING.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage solo"><div class="c"><div class="grid">
+<div class="col">
+<article class="doc">
+<h1 id="contributing">Contributing</h1>
+<p>Shrugbit is released as is. Bug reports are welcome. Code contributions are not accepted: see <a href="https://github.com/bharathsrivats/shrugbit/blob/main/NOTICE">NOTICE</a> and <a href="https://github.com/bharathsrivats/shrugbit/blob/main/LICENSE">LICENSE</a>.</p>
+<h2 id="reporting-a-bug">Reporting a bug</h2>
+<p>Open an issue on <a href="https://github.com/bharathsrivats/shrugbit/issues">this repository's Issues tab</a>. Say what you did, what you expected and what happened, and include the output of <code>~/Shrugbit/bin/shrugbit doctor</code>. Never paste your real notes or any value from your Iron Chest; reproduce the problem in the practice vault, which holds only a simulated person. No answer is promised.</p>
+<p>Report a security problem privately, not in an issue: see <a href="../security-policy/">Security policy</a>.</p>
+<h2 id="running-the-tests">Running the tests</h2>
+<p>Requires Node.js 20.19 or newer.</p>
+<pre tabindex="0"><code>npm ci
+npx tsc --noEmit
+npx vitest run</code></pre>
+<h2 id="the-rules-the-code-is-built-by">The rules the code is built by</h2>
+<p>The full set is in the <a href="../spec/">specification</a>. The ones that decide every change:</p>
+<ul>
+<li>Nothing leaves without the person's grant. When unsure, refuse.</li>
+<li>Fail closed: a check that cannot run, an unreadable file or a missing setting means refuse or hold back, never share.</li>
+<li>Code, detectors and models may only make a sentence stricter. Only the person loosens.</li>
+<li>A failing privacy or security test means the code is wrong until shown otherwise.</li>
+<li>No telemetry, no analytics, no new network destination the person did not configure.</li>
+</ul>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/CONTRIBUTING.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../spec/"><small>Previous</small><b>Specification</b></a><a class="next" href="../code-of-conduct/"><small>Next</small><b>Code of conduct</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

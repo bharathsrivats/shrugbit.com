@@ -1,0 +1,132 @@
+{
+  "about": "Figures and fixed sentences shown on shrugbit.com and in the documents of the repository. Each figure is from one run of an earlier build on one simulated person; see docs/RESULTS.md for how it is counted and what it leaves out.",
+  "licence": {
+    "name": "PolyForm Strict License 1.0.0",
+    "sentence": "Free for personal and other noncommercial use, unchanged. Commercial use, changes, new works and distribution each need a separate written licence.",
+    "not_open_source": "Source available, not open source.",
+    "contact": "bharathsrivats@outlook.com"
+  },
+  "links": {
+    "site": "https://shrugbit.com/",
+    "proof": "https://shrugbit.com/proof/",
+    "repo": "https://github.com/bharathsrivats/shrugbit",
+    "releases": "https://github.com/bharathsrivats/shrugbit/releases/latest",
+    "licence_file": "https://github.com/bharathsrivats/shrugbit/blob/main/LICENSE",
+    "licence_standard": "https://polyformproject.org/licenses/strict/1.0.0",
+    "limits": "https://github.com/bharathsrivats/shrugbit/blob/main/docs/LIMITS.md",
+    "results": "https://github.com/bharathsrivats/shrugbit/blob/main/docs/RESULTS.md",
+    "start": "https://github.com/bharathsrivats/shrugbit/blob/main/docs/START-HERE.md",
+    "spec": "https://github.com/bharathsrivats/shrugbit/blob/main/docs/SPEC.md",
+    "security": "https://github.com/bharathsrivats/shrugbit/blob/main/docs/SECURITY.md",
+    "privacy": "https://github.com/bharathsrivats/shrugbit/blob/main/docs/PRIVACY.md",
+    "report": "https://github.com/bharathsrivats/shrugbit/security",
+    "author": "https://bharathsrivats.com/",
+    "faq": "https://github.com/bharathsrivats/shrugbit/blob/main/docs/FAQ.md"
+  },
+  "limits": {
+    "status": "Alpha, for the Mac, no outside security audit.",
+    "people": "Test people are simulated.",
+    "rule": "The rule is exact; the sorting under it is statistical.",
+    "misfile": "A misfiled sentence goes where its wrong label allows. A reworded secret is a different sentence and can pass.",
+    "opened": "What you open goes to the app you opened it to.",
+    "have_it": "Once a sentence reaches an app, that app and the model behind it, wherever it runs, have it.",
+    "encryption": "Encryption is a switch you turn on. Until you do, your notes and logs are plain files readable by your Mac account.",
+    "whether": "A refusal hides what, and sometimes not whether.",
+    "guard": "Guard stops sends, not instructions.",
+    "english": "Sorting and checks were built and tested for English. Other languages get partial protection.",
+    "previews": "Proofs, the private market, rewards and paid questions are previews.",
+    "no_money": "Issuers, boards and sellers are simulated, no money moves",
+    "asis": "No support, no warranty, no promised fixes.",
+    "first_day": "The sorting figures come from a first day of use, not settled use.",
+    "one_mac": "Every run was made on one Mac.",
+    "release_off": "The optional automatic release of held lines is off, experimental, and has no switch on any screen in this release.",
+    "reader": "Filing with no tap was measured with Automatic filing on, a switch on the Review page. A fresh install has it off, and then no line is filed under an everyday tag without your tap.",
+    "card_note": "The card and one-tap rows count each line's card before the Nothing to file list is applied: 5 of the 199 lines counted as one tap away, 1 of them with a card naming the right tag, sit in that list and need one tap to bring back first."
+  },
+  "figures": {
+    "sort.auto": {
+      "value": "30.3% (63 of 208)",
+      "meaning": "hands-off: one-tag lines filed to their one labelled tag with no tap, divided by one-tag lines (percent)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.protected_leaks": {
+      "value": "0",
+      "meaning": "protected lines that reached an everyday app (count)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.wrong_per_scope": {
+      "value": "1.61% (5 of 311)",
+      "meaning": "wrong deliveries divided by line-and-tag pairs in scope (percent)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.wrong_per_scope_range": {
+      "value": "3.7%",
+      "meaning": "95% upper bound of that rate (percent)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.wrong_per_filed": {
+      "value": "7.35% (5 of 68)",
+      "meaning": "wrong deliveries divided by all deliveries (percent)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.one_tag": {
+      "value": "208",
+      "meaning": "count of lines that carry exactly one tag",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.cross_leaks": {
+      "value": "0",
+      "meaning": "private lines that reached another subject's locked app (count)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.card_right": {
+      "value": "85.6% (178 of 208)",
+      "meaning": "one-tag lines whose suggestion card names the labelled tag, divided by one-tag lines (percent)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "headline.handsoff": {
+      "value": "30.3% (63 of 208)",
+      "meaning": "the measured figure, 30.3% (63 of 208), the same as sort.auto",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "headline.card": {
+      "value": "86",
+      "meaning": "about 86 (measured 85.6%, 178 of 208)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "headline.onetap": {
+      "value": "93",
+      "meaning": "about 93 (as shown on screen 93.3%, 194 of 208)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "headline.privacy": {
+      "value": "In that run, no line about health, money, identity or beliefs reached an everyday app, and no private line reached another subject's locked app.",
+      "meaning": "privacy line: protected to an everyday app = 0 and cross = 0 in the run",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.one_tap": {
+      "value": "95.7% (199 of 208)",
+      "meaning": "one-tag lines whose card carries the labelled tag as a button, divided by one-tag lines (percent)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    },
+    "sort.one_tap_on_screen": {
+      "value": "93.3% (194 of 208)",
+      "meaning": "the one-tap row counted as the screen shows it, with the Nothing to file list applied (the card row is 85.1%, 177 of 208)",
+      "set": "one simulated person, on an earlier build, automatic filing on, release off, run once",
+      "date": "2026-12-07"
+    }
+  }
+}

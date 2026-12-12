@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Shrugbit: the lab</title>
+<meta name="description" content="What comes next in Shrugbit, each part labelled and none with an accuracy claim: zero-knowledge proofs, the private market and its rewards, the caretaker, taps that teach, Nothing to file, and the mode that stays off.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/lab/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shrugbit: the lab">
+<meta property="og:description" content="What comes next in Shrugbit, each part labelled and none with an accuracy claim: zero-knowledge proofs, the private market and its rewards, the caretaker, taps that teach, Nothing to file, and the mode that stays off.">
+<meta property="og:url" content="https://shrugbit.com/lab/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../product/">Product</a><a href="../story/">Case study</a><a href="../how/">How it works</a><a href="../lab/" aria-current="page">Lab</a><a href="../proof/">Proof</a><a href="../docs/">Docs</a><a href="../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+
+<main id="main">
+<div class="hero solo"><div class="c"><div>
+<p class="eyebrow">The lab &#183; what comes next <span class="tag preview">Experimental and previews</span></p>
+<h1>Where the gate learns <em>to say less, and to help more.</em></h1>
+<p class="say">The lab holds the parts of Shrugbit that reach past the core: zero-knowledge proofs that answer yes or no instead of handing over the fact, a market where a wish travels without your name, an economy inverted so that saying what you want can earn a discount, a larger model that suggests, and taps that teach. Everything on this page is experimental or a preview: built, included in the alpha, and not measured for how often it is right. What each part may do, and what it may not, is set out beside it. One mode stays off, and the reason is printed with it.</p>
+<p class="callout"><b>Nothing on this page has an accuracy figure.</b><br>One prediction about the Nothing to file list was measured, and it failed; it is printed below. No figure on the <a href="../proof/">proof page</a> comes from any of these parts.</p>
+<nav class="toc" aria-label="On this page"><a href="#proofs">Zero-knowledge proofs</a><a href="#market">The private market</a><a href="#rewards">Rewards</a><a href="#caretaker">The caretaker</a><a href="#teach">Taps that teach</a><a href="#nothing">Nothing to file</a><a href="#off">The mode that stays off</a></nav>
+</div></div></div>
+
+<section class="alt"><div class="c">
+<p class="sec">Previews</p>
+<h2>Answering without telling.</h2>
+<p class="lead">A gate that can say no can also say less. These previews run on your Mac against simulated parties: the issuers, the board and the sellers are stand-ins, the cryptography is written for this project from published constructions and has not had an outside review, and no money moves. Do not rely on any of them.</p>
+<ul class="labs">
+<li id="proofs">
+<span class="tag preview">Preview &#183; simulated issuers</span>
+<span class="dgbox"><svg class="dg" viewBox="0 0 200 100" role="img" aria-label="A birth date stays hidden on your Mac. Only a yes goes to the shop."><rect class="fc ln" x="8" y="22" width="78" height="56" rx="8"/><text class="t3" x="47" y="42" text-anchor="middle">birth date</text><circle class="fdim" cx="24" cy="60" r="3.2"/><circle class="fdim" cx="33" cy="60" r="3.2"/><circle class="fdim" cx="42" cy="60" r="3.2"/><circle class="fdim" cx="51" cy="60" r="3.2"/><circle class="fdim" cx="60" cy="60" r="3.2"/><circle class="fdim" cx="69" cy="60" r="3.2"/><path class="ok" d="M90 50 H125"/><path class="fok" d="M124 45 L132 50 L124 55Z"/><rect class="fokbg ok" x="136" y="32" width="56" height="36" rx="18"/><text class="tok" x="164" y="55" text-anchor="middle">yes</text></svg></span>
+<h3>Zero-knowledge proofs</h3>
+<p>Prove a fact, such as being over 21, without revealing it. A shop needs to know a customer is of age, not the birth date. The shop asks a yes-or-no question, you decide on your own computer, and the shop receives a zero-knowledge proof and a pseudonym only it sees.</p>
+<p>The value stays on your computer, sealed in a commitment that an issuer has signed. The proof shows that the sealed value meets the question (at least 21, at least an amount, one of a list of countries) without opening it, and the shop checks it with no network call. The constructions are published ones: Sigma protocols and range proofs.</p>
+<p>Each answer is information spent, so each fact has a question budget shared across all askers, refusals included. That slows an asker who tries to narrow a value by asking many ways.</p>
+<p class="not">Stated limit: a yes still tells the asker something, and a yes to a list can name a value exactly.</p>
+<a class="go" href="../docs/spec/#proofs-preview">Specification: proofs &#8594;</a>
+</li>
+<li id="market">
+<span class="tag preview">Preview &#183; simulated sellers &#183; no money moves</span>
+<span class="dgbox"><svg class="dg" viewBox="0 0 200 100" role="img" aria-label="Many registered people (today’s issuer is simulated); one of them sends a wish as a coarse cell, and a seller cannot tell which one."><rect class="fb ln" x="4" y="16" width="62" height="58" rx="8"/><circle class="fdim" cx="14" cy="30" r="4.5"/><circle class="fdim" cx="27" cy="30" r="4.5"/><circle class="fdim" cx="40" cy="30" r="4.5"/><circle class="fdim" cx="53" cy="30" r="4.5"/><circle class="fdim" cx="14" cy="45" r="4.5"/><circle class="fdim" cx="27" cy="45" r="4.5"/><circle class="fgd" cx="40" cy="45" r="4.5"/><circle class="fdim" cx="53" cy="45" r="4.5"/><circle class="fdim" cx="14" cy="60" r="4.5"/><circle class="fdim" cx="27" cy="60" r="4.5"/><circle class="fdim" cx="40" cy="60" r="4.5"/><circle class="fdim" cx="53" cy="60" r="4.5"/><path class="gd" d="M70 45 H105"/><path class="fgd" d="M104 40 L112 45 L104 50Z"/><rect class="fc gd" x="114" y="26" width="38" height="38" rx="6"/><text class="tg" x="133" y="49" text-anchor="middle">cell</text><path class="ln" d="M154 45 H163"/><path class="fgd" d="M162 40 L170 45 L162 50Z"/><path class="fc ink" d="M172 34 H196 V64 H172Z"/><path class="ink" d="M170 34 L174 26 H194 L198 34"/><text class="t3" x="35" y="90" text-anchor="middle">one of many</text><text class="t3" x="184" y="80" text-anchor="middle">seller</text></svg></span>
+<h3>The private market</h3>
+<p>You switch on a wish, and only a coarse cell leaves: a category, a city, a price band and the week, signed as one of many registered people (today's issuer is simulated). The wording, the details and the exact budget do not leave, and your name is not sent. The board still sees the sender's network address. Offers are matched on your computer.</p>
+<p>The signature is a ring signature: the board can check that one of the registered people sent the wish, and not which one. A wish is sent only when at least eight registered people (today's issuer is simulated) could have sent it. Shrugbit moves information, never money.</p>
+<p class="not">Stated limit: the board sees the sender's network address, so do not rely on the anonymity.</p>
+<a class="go" href="../docs/spec/#wishes-private-market-preview">Specification: wishes &#8594;</a>
+</li>
+<li id="rewards" class="wide">
+<span class="tag preview">Preview &#183; simulated sellers &#183; no money moves</span>
+<span class="dgbox"><svg class="dg" viewBox="0 0 200 100" role="img" aria-label="A seller sends a discount code. It is kept on your Mac and used at that seller&#x27;s own checkout."><path class="fc ink" d="M6 40 H36 V78 H6Z"/><path class="ink" d="M3 40 L8 30 H34 L39 40"/><text class="t3" x="21" y="92" text-anchor="middle">seller</text><path class="gd" d="M42 56 H59"/><path class="fgd" d="M58 51 L66 56 L58 61Z"/><path class="fgdsoft gd" d="M68 40 H144 V50 A6 6 0 0 0 144 62 V72 H68 V62 A6 6 0 0 0 68 50Z"/><text class="tg" x="106" y="60" text-anchor="middle">discount</text><path class="ln" d="M148 56 H155"/><path class="fgd" d="M154 51 L162 56 L154 61Z"/><rect class="fc ink" x="166" y="40" width="28" height="20" rx="3"/><path class="ink" d="M161 66 H199"/><text class="t3" x="199" y="84" text-anchor="end">your Mac</text></svg></span>
+<h3>Rewards for your signal</h3>
+<p>Today, advertisers pay platforms to learn what you want, and you are tracked so that they can guess it. Here the economy is inverted: you say what you want yourself, and you are rewarded for the signal. A seller may reward a wish you switched on, and the reward is a discount code for that seller's own checkout, kept on your computer. Shrugbit claims it for you unless you turn that off, and you paste the code at the checkout.</p>
+<p>The code is signed without the seller seeing it, so the signature does not show the seller which claim or signal it came from. Timing still can. Shrugbit holds no balance, takes no fee and sees no payment. A separate setting, off by default, keeps a local count of simulated credits for paid questions; nothing is paid or settled.</p>
+<p class="not">Stated limit: today's issuer is simulated, so one reward per verified person holds only once a real issuer signs. Timing can link a claim to a code, and a code is a bearer code that anyone holding it can use once.</p>
+<a class="go" href="../docs/rewards/">Rewards, with every limit &#8594;</a>
+</li>
+</ul>
+</div></section>
+
+<section><div class="c">
+<p class="sec">Sorting experiments</p>
+<h2>Three ways the sorter gets help.</h2>
+<p class="lead">The small models that run on an ordinary Mac leave most lines waiting for a tap. These three parts work on that wait from different sides: a larger model that fills the card, your own taps kept as examples, and a list for lines that carry none of your tags. As shipped, each one proposes or holds back, and filing a line still takes your tap or the measured checks of automatic filing. The rule that decides what an app may read is code, and none of them changes it.</p>
+<ul class="labs">
+<li id="caretaker" class="wide">
+<span class="tag preview">Experimental</span>
+<span class="dgbox"><svg class="dg" viewBox="0 0 200 100" role="img" aria-label="A model you host, or your own agent, suggests a tag on a card. The card waits for your tap."><rect class="fb ink" x="4" y="26" width="52" height="48" rx="8"/><text x="30" y="47" text-anchor="middle">larger</text><text x="30" y="61" text-anchor="middle">model</text><path class="ln" d="M58 50 H75"/><path class="fgd" d="M74 45 L82 50 L74 55Z"/><rect class="fc gd" x="84" y="24" width="62" height="52" rx="8"/><text class="t3" x="115" y="42" text-anchor="middle">suggests</text><rect class="fgdsoft" x="94" y="50" width="42" height="16" rx="8"/><text class="tg" x="115" y="62" text-anchor="middle">tag</text><path class="ln" d="M148 50 H159"/><path class="fgd" d="M158 45 L166 50 L158 55Z"/><circle class="fokbg ok" cx="182" cy="50" r="15"/><path class="ok" d="M175 50 L180 55 L189 45"/><text class="t3" x="199" y="86" text-anchor="end">your tap</text></svg></span>
+<h3>The caretaker</h3>
+<p>A model on your Mac, or a larger model on a server you host privately, checks the sorter's guess for a waiting sentence and offers a card; your own agent may be connected to do the same job. A note marked private never goes to a server or to an agent. A suggestion is kept only when the model agrees with the guess and the words it points at are whole words of the sentence. As shipped, the caretaker only suggests: under strict filing, which is on in a fresh install and stays on when you turn automatic filing on, every card still takes your tap.</p>
+<p>The code also holds a standing rule that is yours to grant for one everyday tag of your own. It works only with the model on your Mac, and it approves nothing while strict filing is on. With strict filing off, it approves a kind of card only when the exact upper limit of that kind's wrong rate, at 95% confidence across its five confidence levels together (<a href="../caretaker/#rule">the caretaker page</a>), is within the bound you chose, counted on your own answers.</p>
+<figure class="fig">
+<b>What the standing rule would need before it approved one card</b><small>Your answers to the helper's cards, with none of them wrong.</small>
+<div class="bars" role="img" aria-label="With none wrong, the 2 percent bound takes about 230 answers and the 1 percent bound, the default, takes about 460 answers."><div class="row"><span>Bound of 2% wrong</span><b>about 230</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="f-gold" width="50" height="4"/></svg></div><div class="row"><span>Bound of 1% wrong, the default</span><b>about 460</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="f-ink" width="100" height="4"/></svg></div></div>
+<figcaption>About 460 answers with none wrong certify the 1% bound; about 230 certify the 2% bound. With too few answers the rule approves nothing. It ends by itself after 30 days, and it pauses when you take back 2 of a tag's last 20 approvals.</figcaption>
+</figure>
+<p class="not">Not claimed: that the caretaker reduces taps, that a larger model suggests better than a small one, or any wrong rate for the standing rule in use. None of these was measured.</p>
+<a class="go" href="../caretaker/">How the caretaker works, and what it needs &#8594;</a>
+</li>
+<li id="teach">
+<span class="tag preview">Experimental &#183; no accuracy claimed</span>
+<span class="dgbox"><svg class="dg" viewBox="0 0 200 100" role="img" aria-label="Your tap files a line, and the line is kept on your Mac as an example that sorts later lines."><circle class="fokbg ok" cx="24" cy="44" r="15"/><path class="ok" d="M17 44 L22 49 L31 39"/><text class="t3" x="24" y="78" text-anchor="middle">tap</text><path class="ln" d="M42 44 H65"/><path class="fgd" d="M64 39 L72 44 L64 49Z"/><rect class="fc ln" x="76" y="26" width="48" height="26" rx="5"/><rect class="fc ln" x="81" y="32" width="48" height="26" rx="5"/><rect class="fc ln" x="86" y="38" width="48" height="26" rx="5"/><text class="t3" x="105" y="91" text-anchor="middle">examples</text><path class="ln" d="M134 50 H149"/><path class="fgd" d="M148 45 L156 50 L148 55Z"/><rect class="fc ink" x="158" y="35" width="38" height="30" rx="8"/><text x="177.0" y="54.5" text-anchor="middle">sort</text><path class="gd dash" d="M177 33 Q177 8 110 8 Q40 8 28 26"/></svg></span>
+<h3>Taps that teach</h3>
+<p>A tap that files a line under an everyday tag also teaches that tag: the line is kept on your Mac and used to sort later lines. A line with a sign of a private area teaches nothing, and neither does a heading or a tag of a locked area.</p>
+<p>The examples stay in your vault. The tag layer must not send tag examples or sentences to a model server that is not on your computer.</p>
+<p class="not">Not claimed: that sorting gets better as you answer. No accuracy is claimed for that teaching.</p>
+<a class="go" href="../docs/spec/#tags">Specification: tags &#8594;</a>
+</li>
+<li id="nothing">
+<span class="tag preview">Experimental &#183; with automatic filing on</span>
+<span class="dgbox"><svg class="dg" viewBox="0 0 200 100" role="img" aria-label="A line with none of your tags goes to a side list that no app reads. One tap brings it back."><rect class="fc ln" x="6" y="22" width="50" height="70" rx="7"/><line class="ln" x1="16" y1="38" x2="46" y2="38"/><line class="ln" x1="16" y1="51" x2="38" y2="51"/><line class="gd" x1="16" y1="64" x2="46" y2="64"/><line class="ln" x1="16" y1="77" x2="38" y2="77"/><path class="gd" d="M58 64 H91"/><path class="fgd" d="M90 59 L98 64 L90 69Z"/><rect class="fb ln" x="102" y="46" width="76" height="40" rx="7"/><text class="t3" x="140" y="63" text-anchor="middle">nothing</text><text class="t3" x="140" y="77" text-anchor="middle">to file</text><path class="ok dash" d="M140 44 Q132 18 64 26"/><path class="fok" d="M66 21 L58 27 L67 31Z"/><text class="tok" x="112" y="14" text-anchor="middle">one tap back</text></svg></span>
+<h3>Nothing to file</h3>
+<p>With automatic filing on, a waiting line in which Shrugbit finds none of your tags is listed under Nothing to file on the Review page; no app reads it, and one tap brings it back.</p>
+<p>Such a line needs no card. The list can be wrong in one direction only: a line that did carry one of your tags may sit in it, unshared, until you bring it back.</p>
+<p class="not">Measured once, and printed: the prediction for how often a line with a tag would land in this list failed. It is in <a href="../story/#predictions">the predictions table</a> with the others.</p>
+<a class="go" href="../proof/">How the list changes the headline figures &#8594;</a>
+</li>
+</ul>
+</div></section>
+
+<section class="alt"><div class="c">
+<p class="sec">Held back</p>
+<h2>One mode stays off, because it leaked.</h2>
+<ul class="labs">
+<li id="off" class="wide off">
+<span class="tag preview">Experimental &#183; off &#183; no switch on any screen</span>
+<span class="dgbox"><svg class="dg" viewBox="0 0 200 100" role="img" aria-label="A switch, set to off, with no control on any screen."><rect class="fb ln" x="62" y="30" width="76" height="40" rx="20"/><circle class="fc ink" cx="82" cy="50" r="14"/><text class="twr" x="116" y="55" text-anchor="middle">off</text><text class="t3" x="100" y="90" text-anchor="middle">no switch on any screen</text></svg></span>
+<h3>The automatic release</h3>
+<p>The setting lets a held line pass some extra holds and file with no tap. It filed more lines, and it failed on people the design was not tuned on: in earlier runs with it on, protected lines reached an everyday app, and private lines reached another subject's locked app. It leaves a small model as the only decision on exactly those lines, which the design forbids.</p>
+<p>The optional automatic release of held lines is off, experimental, and has no switch on any screen. Turning automatic filing on keeps it off.</p>
+<a class="go" href="../story/#refused">Why it was refused, in the case study &#8594;</a>
+</li>
+</ul>
+<p class="note">Also marked experimental in the specification: <a href="../docs/spec/#phone-access-experimental">phone access</a> and <a href="../docs/spec/#backup-and-standby-experimental">backup and standby</a>.</p>
+<div class="cta"><a class="btn solid" href="../proof/">What was measured</a><a class="btn" href="../how/">How it works</a><a class="btn" href="../story/">The case study</a><a class="btn" href="../#install">Install</a></div>
+</div></section>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../product/">Product</a><a href="../story/">Case study</a><a href="../how/">How it works</a><a href="../lab/">The lab: what comes next</a><a href="../proof/">Proof</a><a href="../docs/">Docs</a><a href="../play/">Playground</a><a href="../guard/">Guard playground</a><a href="../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

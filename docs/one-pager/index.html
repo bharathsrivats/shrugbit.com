@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Shrugbit on one page | Shrugbit documents</title>
+<meta name="description" content="How it works, on one page.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/one-pager/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shrugbit on one page | Shrugbit documents">
+<meta property="og:description" content="How it works, on one page.">
+<meta property="og:url" content="https://shrugbit.com/docs/one-pager/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Start here</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/ONE-PAGER.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-flow">The flow</a><a href="#rules">Rules</a><a href="#the-parts">The parts</a><a href="#previews-and-experiments">Previews and experiments</a><a href="#limits">Limits</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#the-flow">The flow</a><a href="#rules">Rules</a><a href="#the-parts">The parts</a><a href="#previews-and-experiments">Previews and experiments</a><a href="#limits">Limits</a></nav></details>
+<article class="doc">
+<h1 id="shrugbit-on-one-page">Shrugbit on one page</h1>
+<p><strong>AI apps ask. Shrugbit answers or shrugs. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></strong></p>
+<p>Shrugbit is a vault on your Mac that stands between what you have written about yourself and the AI apps you use. It decides, sentence by sentence, what each app may know. An app reads only the sentences whose every area and tag you opened for it. Everything else gets one plain refusal, the shrug, built to read the same whether the app's guess was right or wrong. The AI you already use writes its own answers.</p>
+<p><strong>Five parts.</strong> The vault and gate, the Iron Chest and Guard work today. Zero-knowledge proofs, and the private market with rewards, are previews on simulated parties: no money moves. The caretaker is experimental. Each is described below, with its status.</p>
+<p><strong>Measured once, on an earlier build, on one simulated person, with automatic filing on:</strong> 30.3% (63 of 208) of one-tag lines were filed with no tap on day one; the suggestion card named the right tag about 86% of the time; the right tag was one tap away (a button on the card) about 93% of the time as shown on screen. In that run, no line about health, money, identity or beliefs reached an everyday app, and no private line reached another subject's locked app.</p>
+<div class="tablebox" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Exact figure, one-tag lines</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Filed with no tap</td><td>30.3% (63 of 208)</td></tr>
+<tr><td>Card names the right tag</td><td>85.6% (178 of 208)</td></tr>
+<tr><td>Right tag one tap away</td><td>93.3% (194 of 208) as shown on screen; 95.7% (199 of 208) before the Nothing to file list is applied</td></tr>
+<tr><td>Filed wrongly, per line Shrugbit filed by itself</td><td>7.35% (5 of 68)</td></tr>
+</tbody></table></div>
+<p>Filed wrongly, per line-and-tag pair in scope: 1.61% (5 of 311), within our bar of 2.00%. Its 95% upper bound is 3.7%, above our bar of 3.00%: that bar was missed. The three runs before this one, each on an earlier build and another simulated person, each found a leak; this run is the only such run since the hold on locked-area lines was added. It has not been repeated on the current code. Details are in <a href="../results/#against-our-bars">Results</a>.</p>
+<p>The card and one-tap rows count each line's card before the Nothing to file list is applied: 5 of the 199 lines counted as one tap away, 1 of them with a card naming the right tag, sit in that list and need one tap to bring back first. With those 5 taken out, the right tag is one tap away on screen for 93.3% (194 of 208).</p>
+<p>Alpha, for the Mac. No outside security audit. Tested by the project, on simulated people. No account, no cloud service run by this project, no telemetry.</p>
+<h2 id="the-flow">The flow</h2>
+<ul>
+<li>You write notes or import an export of an AI chat history.</li>
+<li>On your Mac, every sentence is sorted into areas of life (eleven; health, money, identity and beliefs start locked) and into tags in your own words.</li>
+<li>You connect an AI app. It gets a scoped key: which areas, which tags, which kinds of note, until when.</li>
+<li>When the app asks over MCP, the gate returns only the sentences whose every area and tag the key holds. Secret, unsorted and waiting sentences go nowhere it could read by area.</li>
+<li>Every delivery is logged. One button pauses every app.</li>
+</ul>
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Nothing leaves your Mac without your grant.</li>
+<li>When a check cannot run, Shrugbit refuses.</li>
+<li>Code, detectors and models may only make a sentence stricter. Only you loosen.</li>
+<li>A refusal does not depend on the secret.</li>
+</ul>
+<h2 id="the-parts">The parts</h2>
+<ul>
+<li><strong>The gate and tags.</strong> One rule, applied sentence by sentence: an app reads a sentence only if its connection holds every area and tag the sentence carries. A note that mixes a work plan and a diagnosis gives a coding app the plan and, when the sorting is right, nothing of the diagnosis.</li>
+<li><strong>The Iron Chest.</strong> Values that must never leave (an ID number, an alarm code, a phrase). They are held back from every app, model and export, in the forms Shrugbit recognises. A reworded secret is a different sentence and can pass.</li>
+<li><strong>Guard.</strong> The same check in front of your other tool servers. A send to a new destination waits for your yes. It does not stop an AI from following an instruction it reads.</li>
+<li><strong>The caretaker (experimental).</strong> A model on your Mac, or a larger model on a server you host privately, or your own agent, suggests a tag for a waiting sentence. A note marked private never goes to a server or to an agent. With strict filing on, which is the default, the suggestion fills the card and filing the line still takes your tap. A standing rule that approves one tag's cards works only with the model on your Mac, and acts only if you turn strict filing off yourself; that path is experimental and its wrong rate is unmeasured: see <a href="../caretaker/">The caretaker</a>.</li>
+<li><strong>The profile.</strong> Reviewed files about you that every approved app is told. Nothing is served until you approve each file.</li>
+<li><strong>Connections.</strong> Each app gets its own scoped, revocable, expiring key.</li>
+<li><strong>The ledger.</strong> Hash-chained logs of deliveries and sorting decisions. An edit breaks the chain visibly.</li>
+<li><strong>Taps that teach.</strong> A tap that files a line under an everyday tag also teaches that tag, on your Mac. No accuracy gain is claimed: see <a href="../results/">Results</a>.</li>
+</ul>
+<h2 id="previews-and-experiments">Previews and experiments</h2>
+<ul>
+<li><strong>Phone access.</strong> Your phone's AI apps reach your Mac through a narrow door you turn on for a set time. The Mac must be on.</li>
+<li><strong>Backup and standby.</strong> A sealed backup on a server you rent, and optionally a sealed read-only copy that chosen apps can read while the Mac is off.</li>
+<li><strong>Zero-knowledge proofs</strong> (preview, simulated issuers). Prove a fact, such as being over 21, without revealing it. A shop asking "over a certain age?" gets a proof it can check and a pseudonym only it sees, never the birth date. The cryptography has not had an outside review: see <a href="../for-shops/">For shops</a>.</li>
+<li><strong>The private market and rewards</strong> (preview, simulated boards and sellers, no money moves). An inverted economy: instead of advertisers paying platforms to guess what you want, you signal a wish and a seller may reward the signal. A wish leaves only a coarse category, city, price band and week, signed as one of many registered people, and the reward comes back as a discount: see <a href="../rewards/">Rewards</a>.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Sorting is statistical. A sensitive sentence that every check misses is filed as ordinary.</li>
+<li>It asks. In a fresh install nothing is filed under an everyday tag without your tap. Automatic filing, a switch on the Review page that is off by default, files the lines its checks are sure about. What was measured with it on, on a first day of use by one simulated person, is in <a href="../results/">Results</a>.</li>
+<li>What you open goes to the app you opened it to. Shrugbit cannot call a sentence back.</li>
+<li>Encryption is a switch you turn on.</li>
+</ul>
+<p>The full list is in <a href="../limits/">Limits</a>. To install, see <a href="../start-here/">Start here</a>. For short answers, see <a href="../faq/">Hard questions</a>. For the detail: <a href="../security/">Security</a>, <a href="../privacy/">Privacy</a>, <a href="../results/">Results</a>, the <a href="../spec/">specification</a> and the <a href="../whitepaper/">white paper</a>.</p>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/ONE-PAGER.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../start-here/"><small>Previous</small><b>Start here</b></a><a class="next" href="../faq/"><small>Next</small><b>Hard questions</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

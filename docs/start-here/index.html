@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Start here | Shrugbit documents</title>
+<meta name="description" content="Install, the practice vault, your own vault.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/start-here/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Start here | Shrugbit documents">
+<meta property="og:description" content="Install, the practice vault, your own vault.">
+<meta property="og:url" content="https://shrugbit.com/docs/start-here/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Start here</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/START-HERE.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#install">Install</a><a href="#try-the-practice-vault-first">Try the practice vault first</a><a href="#your-own-vault">Your own vault</a><a href="#connect-your-apps">Connect your apps</a><a href="#check-it-yourself">Check it yourself</a><a href="#more">More</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#install">Install</a><a href="#try-the-practice-vault-first">Try the practice vault first</a><a href="#your-own-vault">Your own vault</a><a href="#connect-your-apps">Connect your apps</a><a href="#check-it-yourself">Check it yourself</a><a href="#more">More</a></nav></details>
+<article class="doc">
+<h1 id="start-here">Start here</h1>
+<p>Shrugbit is a vault on your Mac for what AI apps know about you. You write about yourself once. Each AI app you connect reads only the sentences you allow, and every read is written down.</p>
+<p>It has five parts. Three work today: the vault and gate, the Iron Chest, and Guard. Two are previews on simulated parties, with no money moving. Zero-knowledge proofs let you prove a fact, such as being over 21, without revealing it. The private market with rewards inverts the usual economy: you are rewarded for signalling what you want, instead of being tracked so that someone can guess it. The cryptography in both has not had an outside review. The caretaker, a model that suggests tags for the lines that wait for you, is experimental. The previews are worth a look: see <a href="../for-shops/">For shops</a> and <a href="../rewards/">Rewards</a>.</p>
+<p><strong>AI apps ask. Shrugbit answers or shrugs. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></strong></p>
+<p>Alpha, for the Mac. No outside security audit. Tested by the project, on simulated people.</p>
+<h2 id="install">Install</h2>
+<p>There is no signed Mac download yet, so today Shrugbit installs from source. You need these first.</p>
+<ul>
+<li><strong>A Mac.</strong></li>
+<li><strong>Node.js 20.19 or newer.</strong> In Terminal, <code>node -v</code> should print <code>v20.19</code> or higher. If not, install it from nodejs.org.</li>
+<li><strong>The Xcode command line tools, unless your Mac is Apple silicon with Node.js 22.</strong> The installer checks its downloaded SQLite module against a recorded checksum only on that combination. Anywhere else it builds the module from source, which needs the tools: run <code>xcode-select --install</code>. With the tools, the installer also builds the Touch ID helper.</li>
+<li><strong>The Ollama app.</strong> Download it from ollama.com and open it once, so its model server is running. Use the download, not Homebrew's build: in the project's testing, Homebrew's Ollama failed to load the sorting model. Shrugbit never installs Ollama for you.</li>
+</ul>
+<p>Then, in Terminal:</p>
+<pre tabindex="0"><code>git clone https://github.com/bharathsrivats/shrugbit.git
+cd shrugbit
+sh install.sh
+~/Shrugbit/bin/shrugbit models install</code></pre>
+<ul>
+<li><code>sh install.sh</code> builds Shrugbit into a <code>Shrugbit</code> folder in your home folder, writes the two launchers and the <code>shrugbit</code> command, and runs its own check. It never asks for a password and never changes your PATH or shell files.</li>
+<li><code>shrugbit models install</code> lists the models it would download, with size and licence, and downloads only after you type yes; with nothing missing it says so. The first download is about 1 GB, as Ollama lists the sizes. <code>~/Shrugbit/bin/shrugbit models status</code> lists every model and shows which are installed.</li>
+<li>If something is missing, <code>~/Shrugbit/bin/shrugbit doctor</code> names it and prints the fix.</li>
+</ul>
+<h2 id="try-the-practice-vault-first">Try the practice vault first</h2>
+<p>Double-click <code>Start Shrugbit demo.command</code> in the <code>Shrugbit</code> folder. Your browser opens on a practice vault with a simulated person and simulated apps. Nothing in it is yours. Do not put your own words into it.</p>
+<p>In the practice vault, watch an app ask for something it may not have, and get the shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<h2 id="your-own-vault">Your own vault</h2>
+<p>The sidebar lists Notes, Guard, Chest, Proofs, Market, Ask and Apps, with Settings below. Each of those names is the same with Advanced features on or off. Review and Import open from More on the Notes page; turning on Advanced features, at the foot of any page, lists every page, Ledger included. The Review page holds your tags, the cards that wait for your tap, and the Automatic filing switch. "Iron Chest" is the name of the feature the Chest page holds.</p>
+<ol>
+<li><strong>Open it.</strong> Double-click <code>Start Shrugbit.command</code>.</li>
+<li><strong>Turn on encryption</strong> on the Settings page. Until you do, notes and logs are plain files readable by your Mac account. The Iron Chest opens only on an encrypted vault.</li>
+<li><strong>Import.</strong> On the Import page, drop in an export of an AI chat history, or your notes. Shrugbit keeps the words you wrote and shows a report before anything is saved.</li>
+<li><strong>Answer what it asks.</strong> Health, money, identity and beliefs start locked. A sentence the sorter is unsure of waits for you, and nothing is filed under an everyday tag without your tap: each filing Shrugbit would have made is a one-tap card on the Review page.</li>
+<li><strong>Lock your secrets.</strong> On the Chest page, type the values that must never leave.</li>
+<li><strong>Connect one app.</strong> On the Apps page, pick a starting point, check what the app would get, and connect. "See what it can't get" runs test reads through that app's own connection.</li>
+<li><strong>Decide about automatic filing.</strong> It is off, so every everyday line waits for your tap. Turned on, with one switch on the Review page, Shrugbit files the lines its checks are sure about without asking, and the apps you connected can read them. It needs four more models (<code>~/Shrugbit/bin/shrugbit models install automatic-filing</code>, about 22 GB as Ollama lists the sizes) and Ollama 0.40.21 or later. What it did in the one measured run, wrong filings included, is in <a href="../results/">Results</a>. Read that first.</li>
+</ol>
+<p>One control is always within reach: the Lock button, one click from every page (labelled "Pause all apps and lock" with Advanced features on). It pauses every connected app at once and deletes nothing.</p>
+<h2 id="connect-your-apps">Connect your apps</h2>
+<ul>
+<li><strong>Cursor and Claude Desktop:</strong> one command or link from the Apps page, or <code>~/Shrugbit/bin/shrugbit connect Cursor</code>. Add <code>--dry-run</code> to see the change first, <code>--undo</code> to reverse it.</li>
+<li><strong>Other MCP clients on your Mac:</strong> give the app the connector address <code>http://127.0.0.1:3457/mcp</code> and the key the Apps page shows once.</li>
+<li><strong>ChatGPT and the Claude app on a phone:</strong> these connect from their own servers and need phone access. See <a href="../phone/">Phone</a>.</li>
+</ul>
+<h2 id="check-it-yourself">Check it yourself</h2>
+<ul>
+<li><code>~/Shrugbit/bin/shrugbit selftest</code>, or the page "Check Shrugbit yourself", runs checks on your own computer. They send nothing anywhere and change nothing in the vault.</li>
+<li>The Ledger page shows what left your computer and what each app read.</li>
+<li><a href="https://github.com/bharathsrivats/shrugbit/blob/main/scripts/score-sorting.mjs"><code>scripts/score-sorting.mjs</code></a> is the script that scores a sorting run into the wrong rates in <a href="../results/">Results</a>. Read it, or run it on a file of your own.</li>
+</ul>
+<h2 id="more">More</h2>
+<ul>
+<li><a href="../faq/">Hard questions</a>: what leaves the Mac, what happens when the model is off, what the wrong rate means.</li>
+<li><a href="../one-pager/">One page</a>: how it works.</li>
+<li><a href="../spec/">Specification</a>: the rules the code keeps.</li>
+<li><a href="../security/">Security</a>, <a href="../privacy/">Privacy</a> and <a href="../limits/">Limits</a>: read these before relying on it.</li>
+<li><a href="../results/">Results</a>: what was measured, and what was not.</li>
+</ul>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/START-HERE.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><span></span><a class="next" href="../one-pager/"><small>Next</small><b>One page</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>

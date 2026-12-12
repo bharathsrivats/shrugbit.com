@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Hard questions | Shrugbit documents</title>
+<meta name="description" content="What leaves the Mac, what happens when the model is off, what the wrong rate means.">
+<meta name="author" content="Bharath Srivats">
+<link rel="canonical" href="https://shrugbit.com/docs/faq/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hard questions | Shrugbit documents">
+<meta property="og:description" content="What leaves the Mac, what happens when the model is off, what the wrong rate means.">
+<meta property="og:url" content="https://shrugbit.com/docs/faq/">
+<meta property="og:site_name" content="Shrugbit">
+<meta property="og:image" content="https://shrugbit.com/assets/shots/apps-light.jpg">
+<meta property="og:image:alt" content="The Start here page of the app on its practice vault: four simulated AI apps, each with the kinds of notes it may read.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="c">
+<a class="brand" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>Shrugbit</span></a>
+<nav aria-label="Site"><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">Lab</a><a href="../../proof/">Proof</a><a href="../../docs/" aria-current="page">Docs</a><a href="../../#install" class="opt">Install</a></nav>
+<a class="gh" href="https://github.com/bharathsrivats/shrugbit">GitHub</a>
+</div></header>
+<main id="main">
+<div class="docbar"><div class="c">
+<p class="crumbs"><a href="../">Docs</a><span aria-hidden="true">/</span><span>Start here</span></p>
+<a class="src" href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/FAQ.md">View on GitHub</a>
+</div></div>
+<div class="longread docpage"><div class="c"><div class="grid">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-leaves-my-mac">What leaves my Mac?</a><a href="#what-happens-to-a-sentence-after-an-app-has-it">What happens to a sentence after an app has it?</a><a href="#what-happens-when-the-local-model-is-off-or-not-installed">What happens when the local model is off, or not installed?</a><a href="#what-does-the-wrong-rate-mean">What does the wrong rate mean?</a><a href="#how-much-does-it-file-without-asking-me">How much does it file without asking me?</a><a href="#why-does-it-ask-me-so-much">Why does it ask me so much?</a><a href="#was-the-measured-person-the-only-one-it-was-tried-on">Was the measured person the only one it was tried on?</a><a href="#why-is-the-automatic-release-off">Why is the automatic release off?</a><a href="#can-i-check-the-numbers-myself">Can I check the numbers myself?</a><a href="#can-a-sentence-be-filed-wrongly">Can a sentence be filed wrongly?</a><a href="#does-it-stop-an-ai-from-following-an-instruction-hidden-in-a-note-or-an-email">Does it stop an AI from following an instruction hidden in a note or an email?</a><a href="#are-my-notes-encrypted">Are my notes encrypted?</a><a href="#has-anyone-outside-the-project-checked-it">Has anyone outside the project checked it?</a><a href="#which-build-am-i-looking-at">Which build am I looking at?</a><a href="#is-it-open-source">Is it open source?</a><a href="#where-do-i-report-a-flaw">Where do I report a flaw?</a></nav>
+<div class="col">
+<details class="toc-m"><summary>On this page</summary><nav aria-label="On this page, short screens"><a href="#what-leaves-my-mac">What leaves my Mac?</a><a href="#what-happens-to-a-sentence-after-an-app-has-it">What happens to a sentence after an app has it?</a><a href="#what-happens-when-the-local-model-is-off-or-not-installed">What happens when the local model is off, or not installed?</a><a href="#what-does-the-wrong-rate-mean">What does the wrong rate mean?</a><a href="#how-much-does-it-file-without-asking-me">How much does it file without asking me?</a><a href="#why-does-it-ask-me-so-much">Why does it ask me so much?</a><a href="#was-the-measured-person-the-only-one-it-was-tried-on">Was the measured person the only one it was tried on?</a><a href="#why-is-the-automatic-release-off">Why is the automatic release off?</a><a href="#can-i-check-the-numbers-myself">Can I check the numbers myself?</a><a href="#can-a-sentence-be-filed-wrongly">Can a sentence be filed wrongly?</a><a href="#does-it-stop-an-ai-from-following-an-instruction-hidden-in-a-note-or-an-email">Does it stop an AI from following an instruction hidden in a note or an email?</a><a href="#are-my-notes-encrypted">Are my notes encrypted?</a><a href="#has-anyone-outside-the-project-checked-it">Has anyone outside the project checked it?</a><a href="#which-build-am-i-looking-at">Which build am I looking at?</a><a href="#is-it-open-source">Is it open source?</a><a href="#where-do-i-report-a-flaw">Where do I report a flaw?</a></nav></details>
+<article class="doc">
+<h1 id="hard-questions">Hard questions</h1>
+<p>Short answers to the questions a careful reader asks first. Each answer points to the page that holds the detail.</p>
+<p>Alpha, for the Mac. No outside security audit. Tested by the project, on simulated people.</p>
+<h2 id="what-leaves-my-mac">What leaves my Mac?</h2>
+<p>Nothing of yours, until you connect an app. Then a sentence leaves only to an app you connected, and only if you opened every area and tag that sentence carries for that app.</p>
+<ul>
+<li>Shrugbit has no account, no cloud service run by this project, no telemetry, no analytics and no update check.</li>
+<li>Sorting, search by meaning and caretaker suggestions use models on your own computer, unless you set up a model server of your own on another computer.</li>
+<li>The other ways out are each something you set up yourself: a tool server behind Guard, a model server on another computer, a backup or standby server you rent, a board for the private market (a preview), and phone access.</li>
+</ul>
+<p><a href="../privacy/">Privacy</a> lists every one, every log, and every place Shrugbit can open a network connection. A connection that is not on that list is a bug.</p>
+<h2 id="what-happens-to-a-sentence-after-an-app-has-it">What happens to a sentence after an app has it?</h2>
+<p>It is the app's. Once a sentence reaches an app, that app and the model behind it, wherever it runs, have it. Shrugbit cannot call it back; it can only stop further reads. Terms such as "no training" are recorded on the connection and bind the app by agreement, not by code.</p>
+<h2 id="what-happens-when-the-local-model-is-off-or-not-installed">What happens when the local model is off, or not installed?</h2>
+<p>Sorting stops, and sharing does not open up.</p>
+<ul>
+<li>The rule that decides a delivery is code and uses no model. It keeps working.</li>
+<li>A sentence that has not been sorted is delivered to no app that reads by area. New sentences stay held until they are sorted, those of a note you placed under an area yourself included.</li>
+<li>A check that cannot run refuses. A model that does not answer means hold back, never share.</li>
+<li>The Start here page says that sorting cannot run, and <code>~/Shrugbit/bin/shrugbit doctor</code> names what is missing and prints the fix.</li>
+</ul>
+<p>Notes, the Iron Chest and sharing of what is already sorted work without the model. Sorting, search by meaning and on-device answers need it.</p>
+<h2 id="what-does-the-wrong-rate-mean">What does the wrong rate mean?</h2>
+<p>A filing is wrong when Shrugbit files a line under a tag, with no tap from you, and the line's labelled tags are not exactly that one tag. An app holding that tag can then read a line it should not.</p>
+<p>The same wrong filings are reported against two totals, and you should read both.</p>
+<div class="tablebox" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">The question it answers</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Wrong per line-and-tag pair in scope</td><td>Of everything I wrote, how much went somewhere it should not?</td><td>1.61% (5 of 311) (95% upper bound 3.7%)</td></tr>
+<tr><td>Wrong per line Shrugbit filed by itself</td><td>When Shrugbit files without asking me, how often is it wrong?</td><td>7.35% (5 of 68)</td></tr>
+</tbody></table></div>
+<p>Our bar, written before the run, was at most 2.00% for the first rate, with its 95% upper bound at most 3.00%. The rate met its bar; the upper bound, 3.7%, did not. One simulated person and 311 pairs are too few to show the true rate is under 3%.</p>
+<p>The first is the smaller number and shrinks whenever Shrugbit files less: a sorter that files nothing scores zero. The second is the stricter test, because lines that waited for a tap cannot dilute it. The two are always shown together. Both come from one run of an earlier build on one simulated person the design was not tuned on, with labels written by the test's author. <a href="../results/">Results</a> defines every term and lists what was not measured.</p>
+<h2 id="how-much-does-it-file-without-asking-me">How much does it file without asking me?</h2>
+<p>With automatic filing on, a measured share of lines. In a fresh install, where it is off, nothing under an everyday tag.</p>
+<ul>
+<li><strong>Measured.</strong> In one run of an earlier build, on one simulated person, Shrugbit filed 30.3% (63 of 208) of one-tag lines to their right tag with no tap. Its suggestion card named the right tag about 86% of the time, and the right tag was one tap away (a button on the card) about 93% of the time as shown on screen. In that run, no line about health, money, identity or beliefs reached an everyday app, and no private line reached another subject's locked app. Exactly: card names the right tag 85.6% (178 of 208); right tag one tap away 93.3% (194 of 208) as shown on screen, or 95.7% (199 of 208) before the Nothing to file list is applied. The card and one-tap rows count each line's card before the Nothing to file list is applied: 5 of the 199 lines counted as one tap away, 1 of them with a card naming the right tag, sit in that list and need one tap to bring back first.</li>
+<li><strong>Your taps and the queue.</strong> A line for which the sorter's record holds a locked area is never filed under an everyday tag without your tap. A tap that files a line under an everyday tag also teaches that tag: the line is kept on your Mac and used to sort later lines. A tap teaches only when the sorter guessed no locked area for the line and the line carries no locked tag. Taught lines are kept apart from the examples you wrote, and are removed when their note is deleted. No accuracy is claimed for that teaching: on one simulated person the design was tuned on, about 100 taps that taught a tag showed no gain beyond noise, and two other ways of learning from taps showed none either. With automatic filing on, a waiting line in which Shrugbit finds none of your tags is listed under Nothing to file on the Review page; no app reads it, and one tap brings it back.</li>
+<li><strong>A fresh install.</strong> Automatic filing is off. Nothing is filed under an everyday tag without your tap, and each filing Shrugbit would have made waits on the Review page as a one-tap card.</li>
+<li><strong>The switch.</strong> Automatic filing is one switch on the Review page (the page that holds the cards), off until you turn it on. It turns on strict filing and the whole-note reader with its measured rule, and keeps the automatic release off. It shows as on only while the zero-question layer, strictness and the second opinion are also at their measured values; otherwise the page says it is on but not with the settings that were measured, with one button, <strong>Return to the measured settings</strong>. It needs four models (gemma4:12b, qwen3:14b, qwen3:8b and embeddinggemma:300m-qat-q8_0) on your Mac; <code>shrugbit models install automatic-filing</code> lists what it would download and prints the total first, and also fetches mxbai-embed-large, which Shrugbit uses elsewhere. gemma4:12b needs Ollama 0.40.21 or later. Turning it off makes every everyday line wait for your tap again; it cannot take back what an app has already read.</li>
+<li><strong>A first day.</strong> The run measures a new vault. On the first day one sweep writes practice sentences for every tag, and a tag whose area Shrugbit proposed files nothing by itself until you confirm or change that area with one tap. Settled use was not measured.</li>
+</ul>
+<p>The people the design was tuned on are not the claim. Scores on the people a design was tuned on say little about people it has not seen, so their figures are not reported as results here.</p>
+<h2 id="why-does-it-ask-me-so-much">Why does it ask me so much?</h2>
+<p>Because the checks around the small models that run on an ordinary Mac hold back anything they are unsure of. In the measured run, on one simulated person, about 70% of one-tag lines waited for a tap.</p>
+<p><a href="../caretaker/">The caretaker</a> does not change that today. With strict filing on, which is the default, its suggestion fills the card and filing the line still takes your tap. It is meant to make the suggested tag right more often, so that your tap is a confirmation. Fewer taps is the experiment: a larger model that you host yourself suggests tags (how much it helps was not measured), and a standing rule that approves one tag's cards for you acts only if you turn strict filing off yourself. That path is experimental and its wrong rate is unmeasured. No accuracy figure exists for any of it yet.</p>
+<h2 id="was-the-measured-person-the-only-one-it-was-tried-on">Was the measured person the only one it was tried on?</h2>
+<p>No. The three runs before it, each on an earlier build and another simulated person kept untouched until its run, each found a leak. Each person was scored once; a run stopped part way was never read.</p>
+<ul>
+<li>With the automatic release on, one run let a protected line reach an everyday app, and one let two private lines reach another subject's locked app. The release was then turned off.</li>
+<li>With the release off, a third run let one protected line reach an everyday app. The rule that a line for which the sorter's record holds a locked area is never filed under an everyday tag without your tap was added after it.</li>
+<li>The person in <a href="../results/">Results</a> came next: run once on an earlier build, and the only such run made since that rule was added.</li>
+</ul>
+<p>Once a run had been read, its person counted as a tuning person and is not reported as a result. So the two zeros stand on one run. That is thin evidence, and it has not been repeated on the current code, where some sorting rules have changed.</p>
+<h2 id="why-is-the-automatic-release-off">Why is the automatic release off?</h2>
+<p>Because it failed on people the design was not tuned on. The setting lets a line pass some extra holds and file with no tap. In earlier runs with it on, protected lines reached an everyday app and private lines reached another subject's locked app. It is off unless its setting is written as on, it is labelled experimental, every change to it is recorded in the Ledger, and no screen turns it on. Turning automatic filing on keeps it off.</p>
+<h2 id="can-i-check-the-numbers-myself">Can I check the numbers myself?</h2>
+<p>The scoring, yes. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/scripts/score-sorting.mjs"><code>scripts/score-sorting.mjs</code></a> is the script that turns a run's labels and filings into both rates, and it runs on any file in the same shape. The run itself was made by the project, on its own simulated people; nobody outside the project has repeated it.</p>
+<p>What else a stranger can run from this repository is listed under <a href="https://github.com/bharathsrivats/shrugbit/blob/main/README.md#check-it-yourself">Check it yourself</a>. On your own Mac, <code>~/Shrugbit/bin/shrugbit selftest</code> runs checks that send nothing anywhere and change nothing in the vault, and the Ledger page shows what each app read.</p>
+<h2 id="can-a-sentence-be-filed-wrongly">Can a sentence be filed wrongly?</h2>
+<p>Yes. The rule is exact; the sorting under it is statistical. A misfiled sentence goes where its wrong label allows, and a reworded secret is a different sentence and can pass. Out of the box, strict filing is on: nothing is filed under an everyday tag until you tap it, and health, money, identity and beliefs start locked.</p>
+<h2 id="does-it-stop-an-ai-from-following-an-instruction-hidden-in-a-note-or-an-email">Does it stop an AI from following an instruction hidden in a note or an email?</h2>
+<p>No. Text in the shapes the rules recognise is held back before any model or app sees it, and a plainly worded instruction is not caught. What Guard does stop is the send: a message to a destination you never approved waits for your yes.</p>
+<h2 id="are-my-notes-encrypted">Are my notes encrypted?</h2>
+<p>Only after you turn encryption on. Until you do, your notes and logs are plain files readable by your Mac account. Encryption protects copies of the files. Malware running as you, while the vault is open, can read what Shrugbit can read.</p>
+<h2 id="has-anyone-outside-the-project-checked-it">Has anyone outside the project checked it?</h2>
+<p>No. There has been no outside security audit. Every test was run by the project, on simulated people, in English. That includes a separate review round by a reviewer who did not build it, who tested the public copy with the models off. It is still the project's own review. The cryptography has had no outside review, and that includes the previews: the zero-knowledge proofs and the private market's signatures.</p>
+<h2 id="which-build-am-i-looking-at">Which build am I looking at?</h2>
+<p>The repository is published as one commit with no releases, tags or change list, so the commit is the build. The Build line on a demo page is a fingerprint of that page's own content. It changes only when the page changes, and it is not a release number.</p>
+<h2 id="is-it-open-source">Is it open source?</h2>
+<p>No. It is source available: free for personal and other noncommercial use, unchanged, under the PolyForm Strict License 1.0.0. Commercial use, changes, new works and distribution each need a separate written licence. See <a href="https://github.com/bharathsrivats/shrugbit/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/bharathsrivats/shrugbit/blob/main/NOTICE">NOTICE</a>.</p>
+<h2 id="where-do-i-report-a-flaw">Where do I report a flaw?</h2>
+<p>Privately, as the <a href="../security-policy/">security policy</a> explains. Everything Shrugbit does not protect is listed in <a href="../limits/">Limits</a> and <a href="../security/">Security</a>.</p>
+</article>
+<p class="docsrc">This page is the published document, shown as it is written in the repository. <a href="https://github.com/bharathsrivats/shrugbit/blob/main/docs/FAQ.md">Read it on GitHub</a> or go back to <a href="../">all documents</a>.</p>
+<nav class="docstep" aria-label="More documents"><a class="prev" href="../one-pager/"><small>Previous</small><b>One page</b></a><a class="next" href="../whitepaper/"><small>Next</small><b>White paper</b></a></nav>
+</div>
+</div></div></div>
+</main>
+<footer><div class="c">
+<p class="line">AI apps ask. Shrugbit answers or shrugs.</p>
+<p class="signoff">Some questions deserve a shrug. <span class="shrug" role="img" aria-label="shrug">¯\_(ツ)_/¯</span></p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../product/">Product</a><a href="../../story/">Case study</a><a href="../../how/">How it works</a><a href="../../lab/">The lab: what comes next</a><a href="../../proof/">Proof</a><a href="../../docs/">Docs</a><a href="../../play/">Playground</a><a href="../../guard/">Guard playground</a><a href="../../xray/">X-ray</a><a href="https://github.com/bharathsrivats/shrugbit">GitHub</a><a href="../../legal.html">Licence and legal</a><a href="https://bharathsrivats.com/">bharathsrivats.com</a></nav>
+<p class="fine">&#169; Bharath Srivats. Alpha software, provided as is. No outside audit. This page sets no cookies and runs no scripts of its own, and loads nothing from any other site.</p>
+</div></footer>
+</body>
+</html>
